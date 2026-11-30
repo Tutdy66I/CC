@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "plan_sha256": "656ccac56fdb54d6eb06fda208a13cb6f40c0e46318763af2b056ac80427dc80",
+  "frames": 1024,
+  "wall_seconds": 41.094928100000004,
+  "stopped": null,
+  "python": "3.9.12"
+}
