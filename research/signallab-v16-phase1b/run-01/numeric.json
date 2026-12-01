@@ -1,0 +1,73 @@
+{
+  "training_groups": 96,
+  "trace": 91.66415017432023,
+  "minimum_diagonal": 0.7966802084334197,
+  "hermitian_error": 0.0,
+  "half_relative_frobenius": 0.2915629900911459,
+  "matrices": [
+    {
+      "spacing": 4,
+      "ebn0_db": 0,
+      "pooled_variance": 0.18977374087237273,
+      "condition_upper_bound": 149.40145550385043,
+      "scaled_residual": 2.554875658534112e-17
+    },
+    {
+      "spacing": 4,
+      "ebn0_db": 10,
+      "pooled_variance": 0.018977374087237275,
+      "condition_upper_bound": 539.4065590132008,
+      "scaled_residual": 3.934176519842355e-17
+    },
+    {
+      "spacing": 4,
+      "ebn0_db": 20,
+      "pooled_variance": 0.0018977374087237272,
+      "condition_upper_bound": 726.1590103831744,
+      "scaled_residual": 3.9002509248680354e-17
+    },
+    {
+      "spacing": 4,
+      "ebn0_db": 30,
+      "pooled_variance": 0.00018977374087237274,
+      "condition_upper_bound": 752.1560411777939,
+      "scaled_residual": 3.463347631768777e-17
+    },
+    {
+      "spacing": 8,
+      "ebn0_db": 0,
+      "pooled_variance": 0.16071428571428573,
+      "condition_upper_bound": 70.2473793950149,
+      "scaled_residual": 3.370103028573491e-17
+    },
+    {
+      "spacing": 8,
+      "ebn0_db": 10,
+      "pooled_variance": 0.016071428571428573,
+      "condition_upper_bound": 233.92680675334043,
+      "scaled_residual": 3.2563104088432374e-17
+    },
+    {
+      "spacing": 8,
+      "ebn0_db": 20,
+      "pooled_variance": 0.0016071428571428573,
+      "condition_upper_bound": 303.2524565415314,
+      "scaled_residual": 4.196113483293026e-17
+    },
+    {
+      "spacing": 8,
+      "ebn0_db": 30,
+      "pooled_variance": 0.00016071428571428573,
+      "condition_upper_bound": 312.4900292826906,
+      "scaled_residual": 3.3844612172485586e-17
+    }
+  ],
+  "rejected": {
+    "singular": "lmmse-degenerate-covariance",
+    "near_singular": "lmmse-degenerate-covariance"
+  },
+  "dft_bounds": {
+    "4": 15.763870855593353,
+    "8": 13.52531820333103
+  }
+}

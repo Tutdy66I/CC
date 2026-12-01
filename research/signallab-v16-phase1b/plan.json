@@ -1,0 +1,40 @@
+{
+  "schema": "signallab-v16-phase1b-development-1",
+  "phase1a": "34db6eaaddc2e965d3e79a8482268b384cba3174",
+  "fft": 128,
+  "cp": 16,
+  "symbols": 4,
+  "modulation": "QPSK",
+  "energy": "total-eb",
+  "pilot_spacings": [4, 8],
+  "ebn0_db": [0, 10, 20, 30],
+  "channels": ["awgn", "rayleigh"],
+  "training": {
+    "root": 161100031,
+    "groups": 96,
+    "channel": "rayleigh",
+    "shrinkage": 0.05
+  },
+  "evaluation": {
+    "root": 161100041,
+    "frames_per_cell": 64
+  },
+  "rng": {
+    "derivation": "SHA-256 of ASCII schema|split|decimal-root|channel|decimal-parent|role; first 16 bytes as big-endian integer",
+    "roles": ["taps", "payload", "noise"]
+  },
+  "metrics": {
+    "primary_descriptive_pair": "lmmse-minus-dft-ls",
+    "common_layout_positions": "intersection of data carrier positions",
+    "noise_relative_moment_limits": [0.9, 1.1],
+    "covariance_half_relative_frobenius_limit": 0.75,
+    "condition_upper_limit": 10000,
+    "scaled_residual_limit": 1e-10
+  },
+  "limits": {
+    "max_eval_per_cell": 64,
+    "max_eval_total": 1024,
+    "max_training_groups": 96,
+    "max_wall_seconds": 300
+  }
+}
