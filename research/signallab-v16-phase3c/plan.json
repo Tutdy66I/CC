@@ -1,0 +1,39 @@
+{
+  "schema": "signallab-v16-phase3c-development-v1",
+  "archive": "8fed78812a3765c93fe156243ae5787ac48a4def",
+  "checkpoint": "fa60d0ea5531deee4c9d0e6994f968a8a8772c863e5ec5a73633e99203400f65",
+  "prior": "7f5ccb5f823d511f20ecda7732ffabc144d5b94c69a64556c20c46d122681bb3",
+  "calibration": {
+    "root": 161310071,
+    "frames_per_cell": 16
+  },
+  "evaluation": {
+    "root": 161310089,
+    "frames_per_cell": 64
+  },
+  "profiles": {
+    "in-domain": [0, 1, 3, 7],
+    "delay-ood": [0, 2, 6, 13]
+  },
+  "spacings": [4, 8],
+  "ebn0_db": [0, 15, 30],
+  "hybrid": {
+    "tau": [2, 4],
+    "sigma0_squared": 0.03,
+    "zero_tolerance": 1e-20
+  },
+  "eq": {
+    "gain_caps": [8, 16]
+  },
+  "wall_seconds_each": 300,
+  "peak_bytes": 2147483648,
+  "criteria": {
+    "id_30_ber_improvement_min": 0.001,
+    "id_30_nmse_improvement_min": 0,
+    "ood_max_ber_increase": 0.005,
+    "reg_ber_increase_max": 0.0001,
+    "reg_low_snr_p95_ratio_max": 0.8,
+    "reg_high_snr_evm_ratio_max": 1.25,
+    "strong_baseline_gap_max": 0.0025
+  }
+}
