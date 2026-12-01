@@ -1,0 +1,11 @@
+{
+  "epoch": 11,
+  "validation_mse": 0.03654970566276461,
+  "path": "epoch-11.pt",
+  "sha256": "fa60d0ea5531deee4c9d0e6994f968a8a8772c863e5ec5a73633e99203400f65",
+  "stop_reason": "epoch-budget",
+  "last_epoch": 12,
+  "plan_sha256": "f87094be870989350a6dc6e3296e54dd9b3d1a9c6fec32f6c596e6a02e71e5bf",
+  "manifest_sha256": "a2533e1bc8c6d2eaecce02e31eff5f6d1205e096baec99abe2293063c9513381",
+  "prior_sha256": "7f5ccb5f823d511f20ecda7732ffabc144d5b94c69a64556c20c46d122681bb3"
+}

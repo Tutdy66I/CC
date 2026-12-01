@@ -1,0 +1,437 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="790" viewBox="0 0 1240 790" role="img" aria-labelledby="title desc">
+<title id="title">SignalLab Residual CNN and conventional estimators</title>
+<desc id="desc">Five algorithms over two pilot layouts and two channels. Development holdout only, 32 frames per point.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g fill="#192530" font-family="Arial,sans-serif">
+<text x="38" y="37" font-size="24" font-weight="bold">SignalLab v1.6 · Phase 2 CPU development holdout</text>
+<text x="38" y="61" font-size="14">32 frames per condition · Total Eb/N0 · Descriptive results</text>
+<path d="M38,83 h22" stroke="#222b32" stroke-width="3"/><text x="66" y="88" font-size="13">perfect-csi</text>
+<path d="M218,83 h22" stroke="#b84424" stroke-width="3"/><text x="246" y="88" font-size="13">ls-linear</text>
+<path d="M398,83 h22" stroke="#296899" stroke-width="3"/><text x="426" y="88" font-size="13">dft-ls</text>
+<path d="M578,83 h22" stroke="#28754d" stroke-width="3"/><text x="606" y="88" font-size="13">lmmse</text>
+<path d="M758,83 h22" stroke="#7942a7" stroke-width="3"/><text x="786" y="88" font-size="13">residual-cnn</text>
+<text x="34" y="122" font-size="16" font-weight="bold">AWGN · Δ4</text>
+<text x="34" y="154" font-size="13">Penalized BER (log)</text>
+<path d="M74,166.0 h235" stroke="#d3dde5"/><text x="70" y="170.0" text-anchor="end" font-size="10">1e0.0</text>
+<path d="M74,207.0 h235" stroke="#d3dde5"/><text x="70" y="211.0" text-anchor="end" font-size="10">1e-1.7</text>
+<path d="M74,248.0 h235" stroke="#d3dde5"/><text x="70" y="252.0" text-anchor="end" font-size="10">1e-3.3</text>
+<path d="M74,289.0 h235" stroke="#d3dde5"/><text x="70" y="293.0" text-anchor="end" font-size="10">1e-5.0</text>
+<text x="74.0" y="306" text-anchor="middle" font-size="11">0</text>
+<text x="152.33333333333331" y="306" text-anchor="middle" font-size="11">10</text>
+<text x="230.66666666666666" y="306" text-anchor="middle" font-size="11">20</text>
+<text x="309.0" y="306" text-anchor="middle" font-size="11">30</text>
+<text x="191.5" y="321" text-anchor="middle" font-size="11">Total Eb/N0 (dB)</text>
+<polyline points="74.00,188.25 152.33,256.12 230.67,270.93 309.00,270.93" fill="none" stroke="#222b32" stroke-width="2"/>
+<circle cx="74.00" cy="188.25" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="152.33" cy="256.12" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="230.67" cy="270.93" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="309.00" cy="270.93" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<polyline points="74.00,186.77 152.33,253.74 230.67,270.93 309.00,270.93" fill="none" stroke="#b84424" stroke-width="2"/>
+<circle cx="74.00" cy="186.77" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="152.33" cy="253.74" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="230.67" cy="270.93" r="3.5" fill="#fff" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="309.00" cy="270.93" r="3.5" fill="#fff" stroke="#b84424" stroke-width="1.5"/>
+<polyline points="74.00,187.36 152.33,251.79 230.67,270.93 309.00,270.93" fill="none" stroke="#296899" stroke-width="2"/>
+<circle cx="74.00" cy="187.36" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="152.33" cy="251.79" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="230.67" cy="270.93" r="3.5" fill="#fff" stroke="#296899" stroke-width="1.5"/>
+<circle cx="309.00" cy="270.93" r="3.5" fill="#fff" stroke="#296899" stroke-width="1.5"/>
+<polyline points="74.00,187.74 152.33,253.74 230.67,270.93 309.00,270.93" fill="none" stroke="#28754d" stroke-width="2"/>
+<circle cx="74.00" cy="187.74" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="152.33" cy="253.74" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="230.67" cy="270.93" r="3.5" fill="#fff" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="309.00" cy="270.93" r="3.5" fill="#fff" stroke="#28754d" stroke-width="1.5"/>
+<polyline points="74.00,187.24 152.33,251.79 230.67,270.93 309.00,270.93" fill="none" stroke="#7942a7" stroke-width="2"/>
+<circle cx="74.00" cy="187.24" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="152.33" cy="251.79" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="230.67" cy="270.93" r="3.5" fill="#fff" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="309.00" cy="270.93" r="3.5" fill="#fff" stroke="#7942a7" stroke-width="1.5"/>
+<text x="34" y="356" font-size="13">RMS EVM (dB)</text>
+<path d="M74,368.0 h235" stroke="#d3dde5"/><text x="70" y="372.0" text-anchor="end" font-size="10">1</text>
+<path d="M74,409.0 h235" stroke="#d3dde5"/><text x="70" y="413.0" text-anchor="end" font-size="10">-10</text>
+<path d="M74,450.0 h235" stroke="#d3dde5"/><text x="70" y="454.0" text-anchor="end" font-size="10">-21</text>
+<path d="M74,491.0 h235" stroke="#d3dde5"/><text x="70" y="495.0" text-anchor="end" font-size="10">-32</text>
+<text x="74.0" y="508" text-anchor="middle" font-size="11">0</text>
+<text x="152.33333333333331" y="508" text-anchor="middle" font-size="11">10</text>
+<text x="230.66666666666666" y="508" text-anchor="middle" font-size="11">20</text>
+<text x="309.0" y="508" text-anchor="middle" font-size="11">30</text>
+<text x="191.5" y="523" text-anchor="middle" font-size="11">Total Eb/N0 (dB)</text>
+<polyline points="74.00,376.21 152.33,413.61 230.67,450.81 309.00,488.23" fill="none" stroke="#222b32" stroke-width="2"/>
+<circle cx="74.00" cy="376.21" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="152.33" cy="413.61" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="230.67" cy="450.81" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="309.00" cy="488.23" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<polyline points="74.00,371.70 152.33,411.24 230.67,448.70 309.00,485.96" fill="none" stroke="#b84424" stroke-width="2"/>
+<circle cx="74.00" cy="371.70" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="152.33" cy="411.24" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="230.67" cy="448.70" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="309.00" cy="485.96" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<polyline points="74.00,373.89 152.33,412.32 230.67,449.67 309.00,486.97" fill="none" stroke="#296899" stroke-width="2"/>
+<circle cx="74.00" cy="373.89" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="152.33" cy="412.32" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="230.67" cy="449.67" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="309.00" cy="486.97" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<polyline points="74.00,374.67 152.33,412.73 230.67,450.06 309.00,487.02" fill="none" stroke="#28754d" stroke-width="2"/>
+<circle cx="74.00" cy="374.67" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="152.33" cy="412.73" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="230.67" cy="450.06" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="309.00" cy="487.02" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<polyline points="74.00,370.47 152.33,409.74 230.67,444.20 309.00,464.45" fill="none" stroke="#7942a7" stroke-width="2"/>
+<circle cx="74.00" cy="370.47" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="152.33" cy="409.74" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="230.67" cy="444.20" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="309.00" cy="464.45" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<text x="34" y="558" font-size="13">NMSE (dB)</text>
+<path d="M74,570.0 h235" stroke="#d3dde5"/><text x="70" y="574.0" text-anchor="end" font-size="10">-9</text>
+<path d="M74,611.0 h235" stroke="#d3dde5"/><text x="70" y="615.0" text-anchor="end" font-size="10">-33</text>
+<path d="M74,652.0 h235" stroke="#d3dde5"/><text x="70" y="656.0" text-anchor="end" font-size="10">-56</text>
+<path d="M74,693.0 h235" stroke="#d3dde5"/><text x="70" y="697.0" text-anchor="end" font-size="10">-80</text>
+<text x="74.0" y="710" text-anchor="middle" font-size="11">0</text>
+<text x="152.33333333333331" y="710" text-anchor="middle" font-size="11">10</text>
+<text x="230.66666666666666" y="710" text-anchor="middle" font-size="11">20</text>
+<text x="309.0" y="710" text-anchor="middle" font-size="11">30</text>
+<text x="191.5" y="725" text-anchor="middle" font-size="11">Total Eb/N0 (dB)</text>
+<polyline points="74.00,693.00 152.33,693.00 230.67,693.00 309.00,693.00" fill="none" stroke="#222b32" stroke-width="2"/>
+<circle cx="74.00" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="152.33" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="230.67" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="309.00" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<polyline points="74.00,570.84 152.33,588.25 230.67,605.88 309.00,622.49" fill="none" stroke="#b84424" stroke-width="2"/>
+<circle cx="74.00" cy="570.84" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="152.33" cy="588.25" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="230.67" cy="605.88" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="309.00" cy="622.49" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<polyline points="74.00,575.45 152.33,593.43 230.67,610.40 309.00,626.79" fill="none" stroke="#296899" stroke-width="2"/>
+<circle cx="74.00" cy="575.45" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="152.33" cy="593.43" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="230.67" cy="610.40" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="309.00" cy="626.79" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<polyline points="74.00,580.94 152.33,598.33 230.67,615.28 309.00,628.24" fill="none" stroke="#28754d" stroke-width="2"/>
+<circle cx="74.00" cy="580.94" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="152.33" cy="598.33" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="230.67" cy="615.28" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="309.00" cy="628.24" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<polyline points="74.00,574.79 152.33,588.70 230.67,598.45 309.00,600.55" fill="none" stroke="#7942a7" stroke-width="2"/>
+<circle cx="74.00" cy="574.79" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="152.33" cy="588.70" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="230.67" cy="598.45" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="309.00" cy="600.55" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<text x="340" y="122" font-size="16" font-weight="bold">AWGN · Δ8</text>
+<text x="340" y="154" font-size="13">Penalized BER (log)</text>
+<path d="M380,166.0 h235" stroke="#d3dde5"/><text x="376" y="170.0" text-anchor="end" font-size="10">1e0.0</text>
+<path d="M380,207.0 h235" stroke="#d3dde5"/><text x="376" y="211.0" text-anchor="end" font-size="10">1e-1.7</text>
+<path d="M380,248.0 h235" stroke="#d3dde5"/><text x="376" y="252.0" text-anchor="end" font-size="10">1e-3.3</text>
+<path d="M380,289.0 h235" stroke="#d3dde5"/><text x="376" y="293.0" text-anchor="end" font-size="10">1e-5.0</text>
+<text x="380.0" y="306" text-anchor="middle" font-size="11">0</text>
+<text x="458.3333333333333" y="306" text-anchor="middle" font-size="11">10</text>
+<text x="536.6666666666666" y="306" text-anchor="middle" font-size="11">20</text>
+<text x="615.0" y="306" text-anchor="middle" font-size="11">30</text>
+<text x="497.5" y="321" text-anchor="middle" font-size="11">Total Eb/N0 (dB)</text>
+<polyline points="380.00,190.02 458.33,265.17 536.67,272.58 615.00,272.58" fill="none" stroke="#222b32" stroke-width="2"/>
+<circle cx="380.00" cy="190.02" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="458.33" cy="265.17" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="536.67" cy="272.58" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="615.00" cy="272.58" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<polyline points="380.00,188.52 458.33,260.84 536.67,272.58 615.00,272.58" fill="none" stroke="#b84424" stroke-width="2"/>
+<circle cx="380.00" cy="188.52" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="458.33" cy="260.84" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="536.67" cy="272.58" r="3.5" fill="#fff" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="615.00" cy="272.58" r="3.5" fill="#fff" stroke="#b84424" stroke-width="1.5"/>
+<polyline points="380.00,188.41 458.33,265.17 536.67,272.58 615.00,272.58" fill="none" stroke="#296899" stroke-width="2"/>
+<circle cx="380.00" cy="188.41" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="458.33" cy="265.17" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="536.67" cy="272.58" r="3.5" fill="#fff" stroke="#296899" stroke-width="1.5"/>
+<circle cx="615.00" cy="272.58" r="3.5" fill="#fff" stroke="#296899" stroke-width="1.5"/>
+<polyline points="380.00,189.34 458.33,265.17 536.67,272.58 615.00,272.58" fill="none" stroke="#28754d" stroke-width="2"/>
+<circle cx="380.00" cy="189.34" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="458.33" cy="265.17" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="536.67" cy="272.58" r="3.5" fill="#fff" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="615.00" cy="272.58" r="3.5" fill="#fff" stroke="#28754d" stroke-width="1.5"/>
+<polyline points="380.00,188.51 458.33,260.84 536.67,272.58 615.00,272.58" fill="none" stroke="#7942a7" stroke-width="2"/>
+<circle cx="380.00" cy="188.51" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="458.33" cy="260.84" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="536.67" cy="272.58" r="3.5" fill="#fff" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="615.00" cy="272.58" r="3.5" fill="#fff" stroke="#7942a7" stroke-width="1.5"/>
+<text x="340" y="356" font-size="13">RMS EVM (dB)</text>
+<path d="M380,368.0 h235" stroke="#d3dde5"/><text x="376" y="372.0" text-anchor="end" font-size="10">1</text>
+<path d="M380,409.0 h235" stroke="#d3dde5"/><text x="376" y="413.0" text-anchor="end" font-size="10">-10</text>
+<path d="M380,450.0 h235" stroke="#d3dde5"/><text x="376" y="454.0" text-anchor="end" font-size="10">-21</text>
+<path d="M380,491.0 h235" stroke="#d3dde5"/><text x="376" y="495.0" text-anchor="end" font-size="10">-32</text>
+<text x="380.0" y="508" text-anchor="middle" font-size="11">0</text>
+<text x="458.3333333333333" y="508" text-anchor="middle" font-size="11">10</text>
+<text x="536.6666666666666" y="508" text-anchor="middle" font-size="11">20</text>
+<text x="615.0" y="508" text-anchor="middle" font-size="11">30</text>
+<text x="497.5" y="523" text-anchor="middle" font-size="11">Total Eb/N0 (dB)</text>
+<polyline points="380.00,378.87 458.33,416.15 536.67,453.50 615.00,490.58" fill="none" stroke="#222b32" stroke-width="2"/>
+<circle cx="380.00" cy="378.87" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="458.33" cy="416.15" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="536.67" cy="453.50" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="615.00" cy="490.58" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<polyline points="380.00,374.85 458.33,413.42 536.67,451.06 615.00,488.32" fill="none" stroke="#b84424" stroke-width="2"/>
+<circle cx="380.00" cy="374.85" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="458.33" cy="413.42" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="536.67" cy="451.06" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="615.00" cy="488.32" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<polyline points="380.00,373.32 458.33,413.12 536.67,451.25 615.00,488.31" fill="none" stroke="#296899" stroke-width="2"/>
+<circle cx="380.00" cy="373.32" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="458.33" cy="413.12" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="536.67" cy="451.25" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="615.00" cy="488.31" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<polyline points="380.00,376.23 458.33,414.22 536.67,451.83 615.00,487.32" fill="none" stroke="#28754d" stroke-width="2"/>
+<circle cx="380.00" cy="376.23" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="458.33" cy="414.22" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="536.67" cy="451.83" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="615.00" cy="487.32" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<polyline points="380.00,370.54 458.33,409.73 536.67,437.86 615.00,449.02" fill="none" stroke="#7942a7" stroke-width="2"/>
+<circle cx="380.00" cy="370.54" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="458.33" cy="409.73" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="536.67" cy="437.86" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="615.00" cy="449.02" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<text x="340" y="558" font-size="13">NMSE (dB)</text>
+<path d="M380,570.0 h235" stroke="#d3dde5"/><text x="376" y="574.0" text-anchor="end" font-size="10">-9</text>
+<path d="M380,611.0 h235" stroke="#d3dde5"/><text x="376" y="615.0" text-anchor="end" font-size="10">-33</text>
+<path d="M380,652.0 h235" stroke="#d3dde5"/><text x="376" y="656.0" text-anchor="end" font-size="10">-56</text>
+<path d="M380,693.0 h235" stroke="#d3dde5"/><text x="376" y="697.0" text-anchor="end" font-size="10">-80</text>
+<text x="380.0" y="710" text-anchor="middle" font-size="11">0</text>
+<text x="458.3333333333333" y="710" text-anchor="middle" font-size="11">10</text>
+<text x="536.6666666666666" y="710" text-anchor="middle" font-size="11">20</text>
+<text x="615.0" y="710" text-anchor="middle" font-size="11">30</text>
+<text x="497.5" y="725" text-anchor="middle" font-size="11">Total Eb/N0 (dB)</text>
+<polyline points="380.00,693.00 458.33,693.00 536.67,693.00 615.00,693.00" fill="none" stroke="#222b32" stroke-width="2"/>
+<circle cx="380.00" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="458.33" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="536.67" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="615.00" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<polyline points="380.00,571.75 458.33,588.49 536.67,605.99 615.00,623.98" fill="none" stroke="#b84424" stroke-width="2"/>
+<circle cx="380.00" cy="571.75" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="458.33" cy="588.49" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="536.67" cy="605.99" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="615.00" cy="623.98" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<polyline points="380.00,571.48 458.33,587.82 536.67,606.43 615.00,624.27" fill="none" stroke="#296899" stroke-width="2"/>
+<circle cx="380.00" cy="571.48" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="458.33" cy="587.82" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="536.67" cy="606.43" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="615.00" cy="624.27" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<polyline points="380.00,578.13 458.33,592.88 536.67,610.28 615.00,622.29" fill="none" stroke="#28754d" stroke-width="2"/>
+<circle cx="380.00" cy="578.13" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="458.33" cy="592.88" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="536.67" cy="610.28" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="615.00" cy="622.29" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<polyline points="380.00,572.73 458.33,585.21 536.67,591.18 615.00,592.46" fill="none" stroke="#7942a7" stroke-width="2"/>
+<circle cx="380.00" cy="572.73" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="458.33" cy="585.21" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="536.67" cy="591.18" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="615.00" cy="592.46" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<text x="646" y="122" font-size="16" font-weight="bold">RAYLEIGH · Δ4</text>
+<text x="646" y="154" font-size="13">Penalized BER (log)</text>
+<path d="M686,166.0 h235" stroke="#d3dde5"/><text x="682" y="170.0" text-anchor="end" font-size="10">1e0.0</text>
+<path d="M686,207.0 h235" stroke="#d3dde5"/><text x="682" y="211.0" text-anchor="end" font-size="10">1e-1.3</text>
+<path d="M686,248.0 h235" stroke="#d3dde5"/><text x="682" y="252.0" text-anchor="end" font-size="10">1e-2.7</text>
+<path d="M686,289.0 h235" stroke="#d3dde5"/><text x="682" y="293.0" text-anchor="end" font-size="10">1e-4.0</text>
+<text x="686.0" y="306" text-anchor="middle" font-size="11">0</text>
+<text x="764.3333333333334" y="306" text-anchor="middle" font-size="11">10</text>
+<text x="842.6666666666666" y="306" text-anchor="middle" font-size="11">20</text>
+<text x="921.0" y="306" text-anchor="middle" font-size="11">30</text>
+<text x="803.5" y="321" text-anchor="middle" font-size="11">Total Eb/N0 (dB)</text>
+<polyline points="686.00,188.92 764.33,210.59 842.67,241.42 921.00,267.82" fill="none" stroke="#222b32" stroke-width="2"/>
+<circle cx="686.00" cy="188.92" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="764.33" cy="210.59" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="842.67" cy="241.42" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="921.00" cy="267.82" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<polyline points="686.00,187.22 764.33,208.30 842.67,237.84 921.00,255.89" fill="none" stroke="#b84424" stroke-width="2"/>
+<circle cx="686.00" cy="187.22" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="764.33" cy="208.30" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="842.67" cy="237.84" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="921.00" cy="255.89" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<polyline points="686.00,187.85 764.33,209.42 842.67,239.33 921.00,266.42" fill="none" stroke="#296899" stroke-width="2"/>
+<circle cx="686.00" cy="187.85" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="764.33" cy="209.42" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="842.67" cy="239.33" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="921.00" cy="266.42" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<polyline points="686.00,188.46 764.33,210.26 842.67,243.17 921.00,266.42" fill="none" stroke="#28754d" stroke-width="2"/>
+<circle cx="686.00" cy="188.46" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="764.33" cy="210.26" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="842.67" cy="243.17" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="921.00" cy="266.42" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<polyline points="686.00,187.60 764.33,209.05 842.67,236.64 921.00,248.59" fill="none" stroke="#7942a7" stroke-width="2"/>
+<circle cx="686.00" cy="187.60" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="764.33" cy="209.05" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="842.67" cy="236.64" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="921.00" cy="248.59" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<text x="646" y="356" font-size="13">RMS EVM (dB)</text>
+<path d="M686,368.0 h235" stroke="#d3dde5"/><text x="682" y="372.0" text-anchor="end" font-size="10">12</text>
+<path d="M686,409.0 h235" stroke="#d3dde5"/><text x="682" y="413.0" text-anchor="end" font-size="10">1</text>
+<path d="M686,450.0 h235" stroke="#d3dde5"/><text x="682" y="454.0" text-anchor="end" font-size="10">-11</text>
+<path d="M686,491.0 h235" stroke="#d3dde5"/><text x="682" y="495.0" text-anchor="end" font-size="10">-22</text>
+<text x="686.0" y="508" text-anchor="middle" font-size="11">0</text>
+<text x="764.3333333333334" y="508" text-anchor="middle" font-size="11">10</text>
+<text x="842.6666666666666" y="508" text-anchor="middle" font-size="11">20</text>
+<text x="921.0" y="508" text-anchor="middle" font-size="11">30</text>
+<text x="803.5" y="523" text-anchor="middle" font-size="11">Total Eb/N0 (dB)</text>
+<polyline points="686.00,378.98 764.33,385.83 842.67,453.64 921.00,487.53" fill="none" stroke="#222b32" stroke-width="2"/>
+<circle cx="686.00" cy="378.98" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="764.33" cy="385.83" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="842.67" cy="453.64" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="921.00" cy="487.53" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<polyline points="686.00,378.21 764.33,414.81 842.67,451.89 921.00,462.17" fill="none" stroke="#b84424" stroke-width="2"/>
+<circle cx="686.00" cy="378.21" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="764.33" cy="414.81" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="842.67" cy="451.89" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="921.00" cy="462.17" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<polyline points="686.00,377.31 764.33,417.99 842.67,439.57 921.00,486.62" fill="none" stroke="#296899" stroke-width="2"/>
+<circle cx="686.00" cy="377.31" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="764.33" cy="417.99" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="842.67" cy="439.57" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="921.00" cy="486.62" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<polyline points="686.00,378.62 764.33,400.28 842.67,451.34 921.00,485.35" fill="none" stroke="#28754d" stroke-width="2"/>
+<circle cx="686.00" cy="378.62" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="764.33" cy="400.28" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="842.67" cy="451.34" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="921.00" cy="485.35" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<polyline points="686.00,369.21 764.33,413.96 842.67,454.51 921.00,462.22" fill="none" stroke="#7942a7" stroke-width="2"/>
+<circle cx="686.00" cy="369.21" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="764.33" cy="413.96" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="842.67" cy="454.51" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="921.00" cy="462.22" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<text x="646" y="558" font-size="13">NMSE (dB)</text>
+<path d="M686,570.0 h235" stroke="#d3dde5"/><text x="682" y="574.0" text-anchor="end" font-size="10">-9</text>
+<path d="M686,611.0 h235" stroke="#d3dde5"/><text x="682" y="615.0" text-anchor="end" font-size="10">-33</text>
+<path d="M686,652.0 h235" stroke="#d3dde5"/><text x="682" y="656.0" text-anchor="end" font-size="10">-56</text>
+<path d="M686,693.0 h235" stroke="#d3dde5"/><text x="682" y="697.0" text-anchor="end" font-size="10">-80</text>
+<text x="686.0" y="710" text-anchor="middle" font-size="11">0</text>
+<text x="764.3333333333334" y="710" text-anchor="middle" font-size="11">10</text>
+<text x="842.6666666666666" y="710" text-anchor="middle" font-size="11">20</text>
+<text x="921.0" y="710" text-anchor="middle" font-size="11">30</text>
+<text x="803.5" y="725" text-anchor="middle" font-size="11">Total Eb/N0 (dB)</text>
+<polyline points="686.00,693.00 764.33,693.00 842.67,693.00 921.00,693.00" fill="none" stroke="#222b32" stroke-width="2"/>
+<circle cx="686.00" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="764.33" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="842.67" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="921.00" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<polyline points="686.00,570.82 764.33,585.44 842.67,593.44 921.00,594.19" fill="none" stroke="#b84424" stroke-width="2"/>
+<circle cx="686.00" cy="570.82" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="764.33" cy="585.44" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="842.67" cy="593.44" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="921.00" cy="594.19" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<polyline points="686.00,575.89 764.33,592.69 842.67,609.71 921.00,626.62" fill="none" stroke="#296899" stroke-width="2"/>
+<circle cx="686.00" cy="575.89" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="764.33" cy="592.69" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="842.67" cy="609.71" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="921.00" cy="626.62" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<polyline points="686.00,581.16 764.33,597.66 842.67,611.23 921.00,618.92" fill="none" stroke="#28754d" stroke-width="2"/>
+<circle cx="686.00" cy="581.16" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="764.33" cy="597.66" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="842.67" cy="611.23" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="921.00" cy="618.92" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<polyline points="686.00,574.10 764.33,587.13 842.67,596.05 921.00,599.11" fill="none" stroke="#7942a7" stroke-width="2"/>
+<circle cx="686.00" cy="574.10" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="764.33" cy="587.13" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="842.67" cy="596.05" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="921.00" cy="599.11" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<text x="952" y="122" font-size="16" font-weight="bold">RAYLEIGH · Δ8</text>
+<text x="952" y="154" font-size="13">Penalized BER (log)</text>
+<path d="M992,166.0 h235" stroke="#d3dde5"/><text x="988" y="170.0" text-anchor="end" font-size="10">1e0.0</text>
+<path d="M992,207.0 h235" stroke="#d3dde5"/><text x="988" y="211.0" text-anchor="end" font-size="10">1e-1.3</text>
+<path d="M992,248.0 h235" stroke="#d3dde5"/><text x="988" y="252.0" text-anchor="end" font-size="10">1e-2.7</text>
+<path d="M992,289.0 h235" stroke="#d3dde5"/><text x="988" y="293.0" text-anchor="end" font-size="10">1e-4.0</text>
+<text x="992.0" y="306" text-anchor="middle" font-size="11">0</text>
+<text x="1070.3333333333333" y="306" text-anchor="middle" font-size="11">10</text>
+<text x="1148.6666666666667" y="306" text-anchor="middle" font-size="11">20</text>
+<text x="1227.0" y="306" text-anchor="middle" font-size="11">30</text>
+<text x="1109.5" y="321" text-anchor="middle" font-size="11">Total Eb/N0 (dB)</text>
+<polyline points="992.00,189.62 1070.33,214.98 1148.67,244.33 1227.00,268.47" fill="none" stroke="#222b32" stroke-width="2"/>
+<circle cx="992.00" cy="189.62" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="1070.33" cy="214.98" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="1148.67" cy="244.33" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="1227.00" cy="268.47" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<polyline points="992.00,187.52 1070.33,207.79 1148.67,222.28 1227.00,213.47" fill="none" stroke="#b84424" stroke-width="2"/>
+<circle cx="992.00" cy="187.52" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="1070.33" cy="207.79" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="1148.67" cy="222.28" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="1227.00" cy="213.47" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<polyline points="992.00,188.25 1070.33,213.19 1148.67,243.68 1227.00,268.47" fill="none" stroke="#296899" stroke-width="2"/>
+<circle cx="992.00" cy="188.25" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="1070.33" cy="213.19" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="1148.67" cy="243.68" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="1227.00" cy="268.47" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<polyline points="992.00,188.72 1070.33,213.75 1148.67,244.11 1227.00,267.20" fill="none" stroke="#28754d" stroke-width="2"/>
+<circle cx="992.00" cy="188.72" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="1070.33" cy="213.75" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="1148.67" cy="244.11" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="1227.00" cy="267.20" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<polyline points="992.00,187.83 1070.33,209.64 1148.67,226.49 1227.00,220.51" fill="none" stroke="#7942a7" stroke-width="2"/>
+<circle cx="992.00" cy="187.83" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="1070.33" cy="209.64" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="1148.67" cy="226.49" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="1227.00" cy="220.51" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<text x="952" y="356" font-size="13">RMS EVM (dB)</text>
+<path d="M992,368.0 h235" stroke="#d3dde5"/><text x="988" y="372.0" text-anchor="end" font-size="10">26</text>
+<path d="M992,409.0 h235" stroke="#d3dde5"/><text x="988" y="413.0" text-anchor="end" font-size="10">10</text>
+<path d="M992,450.0 h235" stroke="#d3dde5"/><text x="988" y="454.0" text-anchor="end" font-size="10">-5</text>
+<path d="M992,491.0 h235" stroke="#d3dde5"/><text x="988" y="495.0" text-anchor="end" font-size="10">-21</text>
+<text x="992.0" y="508" text-anchor="middle" font-size="11">0</text>
+<text x="1070.3333333333333" y="508" text-anchor="middle" font-size="11">10</text>
+<text x="1148.6666666666667" y="508" text-anchor="middle" font-size="11">20</text>
+<text x="1227.0" y="508" text-anchor="middle" font-size="11">30</text>
+<text x="1109.5" y="523" text-anchor="middle" font-size="11">Total Eb/N0 (dB)</text>
+<polyline points="992.00,419.48 1070.33,445.57 1148.67,472.22 1227.00,490.37" fill="none" stroke="#222b32" stroke-width="2"/>
+<circle cx="992.00" cy="419.48" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="1070.33" cy="445.57" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="1148.67" cy="472.22" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="1227.00" cy="490.37" r="3.5" fill="#222b32" stroke="#222b32" stroke-width="1.5"/>
+<polyline points="992.00,416.62 1070.33,435.81 1148.67,447.30 1227.00,444.83" fill="none" stroke="#b84424" stroke-width="2"/>
+<circle cx="992.00" cy="416.62" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="1070.33" cy="435.81" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="1148.67" cy="447.30" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="1227.00" cy="444.83" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<polyline points="992.00,422.34 1070.33,443.86 1148.67,468.37 1227.00,490.63" fill="none" stroke="#296899" stroke-width="2"/>
+<circle cx="992.00" cy="422.34" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="1070.33" cy="443.86" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="1148.67" cy="468.37" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="1227.00" cy="490.63" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<polyline points="992.00,402.36 1070.33,443.78 1148.67,469.85 1227.00,475.58" fill="none" stroke="#28754d" stroke-width="2"/>
+<circle cx="992.00" cy="402.36" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="1070.33" cy="443.78" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="1148.67" cy="469.85" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="1227.00" cy="475.58" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<polyline points="992.00,368.74 1070.33,439.24 1148.67,453.92 1227.00,448.80" fill="none" stroke="#7942a7" stroke-width="2"/>
+<circle cx="992.00" cy="368.74" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="1070.33" cy="439.24" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="1148.67" cy="453.92" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="1227.00" cy="448.80" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<text x="952" y="558" font-size="13">NMSE (dB)</text>
+<path d="M992,570.0 h235" stroke="#d3dde5"/><text x="988" y="574.0" text-anchor="end" font-size="10">-8</text>
+<path d="M992,611.0 h235" stroke="#d3dde5"/><text x="988" y="615.0" text-anchor="end" font-size="10">-32</text>
+<path d="M992,652.0 h235" stroke="#d3dde5"/><text x="988" y="656.0" text-anchor="end" font-size="10">-56</text>
+<path d="M992,693.0 h235" stroke="#d3dde5"/><text x="988" y="697.0" text-anchor="end" font-size="10">-80</text>
+<text x="992.0" y="710" text-anchor="middle" font-size="11">0</text>
+<text x="1070.3333333333333" y="710" text-anchor="middle" font-size="11">10</text>
+<text x="1148.6666666666667" y="710" text-anchor="middle" font-size="11">20</text>
+<text x="1227.0" y="710" text-anchor="middle" font-size="11">30</text>
+<text x="1109.5" y="725" text-anchor="middle" font-size="11">Total Eb/N0 (dB)</text>
+<polyline points="992.00,693.00 1070.33,693.00 1148.67,693.00 1227.00,693.00" fill="none" stroke="#222b32" stroke-width="2"/>
+<circle cx="992.00" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="1070.33" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="1148.67" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<circle cx="1227.00" cy="693.00" r="3.5" fill="#fff" stroke="#222b32" stroke-width="1.5"/>
+<polyline points="992.00,570.96 1070.33,579.49 1148.67,582.14 1227.00,576.57" fill="none" stroke="#b84424" stroke-width="2"/>
+<circle cx="992.00" cy="570.96" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="1070.33" cy="579.49" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="1148.67" cy="582.14" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<circle cx="1227.00" cy="576.57" r="3.5" fill="#b84424" stroke="#b84424" stroke-width="1.5"/>
+<polyline points="992.00,573.33 1070.33,590.27 1148.67,608.04 1227.00,625.90" fill="none" stroke="#296899" stroke-width="2"/>
+<circle cx="992.00" cy="573.33" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="1070.33" cy="590.27" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="1148.67" cy="608.04" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<circle cx="1227.00" cy="625.90" r="3.5" fill="#296899" stroke="#296899" stroke-width="1.5"/>
+<polyline points="992.00,578.99 1070.33,594.49 1148.67,607.60 1227.00,609.94" fill="none" stroke="#28754d" stroke-width="2"/>
+<circle cx="992.00" cy="578.99" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="1070.33" cy="594.49" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="1148.67" cy="607.60" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<circle cx="1227.00" cy="609.94" r="3.5" fill="#28754d" stroke="#28754d" stroke-width="1.5"/>
+<polyline points="992.00,572.65 1070.33,582.15 1148.67,585.79 1227.00,580.90" fill="none" stroke="#7942a7" stroke-width="2"/>
+<circle cx="992.00" cy="572.65" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="1070.33" cy="582.15" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="1148.67" cy="585.79" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<circle cx="1227.00" cy="580.90" r="3.5" fill="#7942a7" stroke="#7942a7" stroke-width="1.5"/>
+<text x="38" y="768" font-size="12">Hollow markers show observed zero BER at 1/B and zero NMSE at −80 dB. Each panel uses its own y-scale.</text></g></svg>
