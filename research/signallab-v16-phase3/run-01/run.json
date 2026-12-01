@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "error": null,
+  "frames": 768,
+  "checkpoint_sha256": "fa60d0ea5531deee4c9d0e6994f968a8a8772c863e5ec5a73633e99203400f65",
+  "prior_sha256": "7f5ccb5f823d511f20ecda7732ffabc144d5b94c69a64556c20c46d122681bb3",
+  "plan_sha256": "57ca127ff2cf5804aa18a975cf96a50e85dbab01bf0c20bb82314aa6e9191a88",
+  "wall_seconds": 40.334219000069425,
+  "peak_bytes": 310423552
+}

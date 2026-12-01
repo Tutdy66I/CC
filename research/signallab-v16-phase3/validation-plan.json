@@ -1,0 +1,17 @@
+{
+  "schema": "signallab-v16-phase3b-development-v1",
+  "base": "f90a811224411faaaa3b19ed854d2f2c14219603",
+  "checkpoint_sha256": "fa60d0ea5531deee4c9d0e6994f968a8a8772c863e5ec5a73633e99203400f65",
+  "prior_sha256": "7f5ccb5f823d511f20ecda7732ffabc144d5b94c69a64556c20c46d122681bb3",
+  "root": 161300073,
+  "profiles": {
+    "in-domain": [0, 1, 3, 7],
+    "delay-ood": [0, 2, 6, 13]
+  },
+  "pilot_spacings": [4, 8],
+  "ebn0_db": [0, 15, 30],
+  "frames_per_cell": 64,
+  "frames_total": 768,
+  "wall_seconds": 300,
+  "peak_bytes": 2147483648
+}
