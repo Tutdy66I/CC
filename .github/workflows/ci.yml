@@ -235,9 +235,44 @@ jobs:
           path: react-app/test-results/security/
           retention-days: 7
 
+  edge-sync:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: react-app
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: react-app/package-lock.json
+      - run: npm ci
+      - name: Verify runner Microsoft Edge
+        shell: pwsh
+        run: |
+          $edge = Join-Path ${env:ProgramFiles(x86)} 'Microsoft/Edge/Application/msedge.exe'
+          if (-not (Test-Path -LiteralPath $edge -PathType Leaf)) {
+            throw 'Microsoft Edge was not found on the Windows runner'
+          }
+          (Get-Item -LiteralPath $edge).VersionInfo.ProductVersion
+      - name: Joint synchronization and versioned Worker in Edge
+        run: npm run test:ofdm-sync-edge
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: signallab-edge-sync
+          path: |
+            react-app/test-results/sync/
+            react-app/test-results/sync-report.json
+          retention-days: 7
+
   verify:
     # master branch protection requires this exact check name.
-    needs: [quality, math-evidence, browser, security]
+    needs: [quality, math-evidence, browser, security, edge-sync]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -245,7 +280,7 @@ jobs:
       - name: Require success from every prerequisite
         env:
           RESULTS: ${{ toJSON(needs) }}
-        run: jq -e 'length == 4 and all(.[]; .result == "success")' <<< "$RESULTS"
+        run: jq -e 'length == 5 and all(.[]; .result == "success")' <<< "$RESULTS"
 
   pages-build:
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
