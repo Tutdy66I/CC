@@ -1,0 +1,23 @@
+{
+  "python": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "physical_memory_bytes": 33567866880,
+  "available_memory_bytes": 17473314816,
+  "base_executable_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
+  "architecture": "AMD64",
+  "pe_machine": "0x8664",
+  "python_module_version": "2.15.0+cpu",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "cuda_build": null,
+  "cuda_available": false,
+  "logical_cpus": 16,
+  "intraop_threads": 4,
+  "interop_threads": 1,
+  "deterministic": true,
+  "peak_working_set_bytes": 296554496,
+  "loss_before_step": 0.30916354060173035,
+  "loss_after_reload": 0.3045903742313385,
+  "smoke_checkpoint_sha256": "c3cc07fc3674816ae37651a36ab34af7449b4b91dbe829bb64269e05d2d307aa",
+  "exact_replay": true,
+  "exact_resume": true
+}

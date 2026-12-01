@@ -1,0 +1,2246 @@
+{
+  "plan_sha256": "f87094be870989350a6dc6e3296e54dd9b3d1a9c6fec32f6c596e6a02e71e5bf",
+  "checkpoint_sha256": "fa60d0ea5531deee4c9d0e6994f968a8a8772c863e5ec5a73633e99203400f65",
+  "selected_epoch": 11,
+  "validation_mse": 0.03654970566276461,
+  "epochs": 12,
+  "updates": 384,
+  "training_frames": 2048,
+  "validation_frames": 512,
+  "holdout_frames": 512,
+  "parameters": 19234,
+  "dataset_hashes": {
+    "holdout": "4896fa20c00c4776ebe4595161ddc7e3c784b4d9adb35640632f5a2c94e5e0c3",
+    "manifest": "a2533e1bc8c6d2eaecce02e31eff5f6d1205e096baec99abe2293063c9513381"
+  },
+  "training_seconds": 22.26418924331665,
+  "evaluation_seconds": 25.074055671691895,
+  "training_peak_bytes": 346931200,
+  "evaluation_peak_bytes": 305913856,
+  "cells": [
+    {
+      "channel": "awgn",
+      "spacing": 4,
+      "ebn0_db": 0,
+      "frames": 32,
+      "noise_axis_ratios": [
+        0.9764209686075631,
+        1.017398895080752
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 18432,
+          "errors": 2296,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.12456597222222222,
+            0.12456597222222222
+          ],
+          "nmse": 0.0,
+          "evm": 0.8706592833454938,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.347,
+          "estimate_detect_p95_ms": 0.5391
+        },
+        "ls-linear": {
+          "planned_bits": 18432,
+          "errors": 2637,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.14306640625,
+            0.14306640625
+          ],
+          "nmse": 0.11258071594793997,
+          "evm": 1.000877861773754,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.41025,
+          "estimate_detect_p95_ms": 0.6335
+        },
+        "dft-ls": {
+          "planned_bits": 18432,
+          "errors": 2497,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.1354709201388889,
+            0.1354709201388889
+          ],
+          "nmse": 0.061008309806541115,
+          "evm": 0.935256631238377,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.35455,
+          "estimate_detect_p95_ms": 2.0816
+        },
+        "lmmse": {
+          "planned_bits": 18432,
+          "errors": 2408,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.1306423611111111,
+            0.1306423611111111
+          ],
+          "nmse": 0.029429227747131383,
+          "evm": 0.9129803382134144,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.5679500000000002,
+          "estimate_detect_p95_ms": 2.2237
+        },
+        "residual-cnn": {
+          "planned_bits": 18432,
+          "errors": 2525,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.1369900173611111,
+            0.1369900173611111
+          ],
+          "nmse": 0.0665767912890216,
+          "evm": 1.0395013433048261,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.4268,
+          "estimate_detect_p95_ms": 2.3004
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            -0.006076388888888889,
+            -0.006076388888888889
+          ],
+          "lower_ber_frames": 22,
+          "higher_ber_frames": 7,
+          "exact_tie_frames": 3,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.0015190972222222222,
+            0.0015190972222222222
+          ],
+          "lower_ber_frames": 12,
+          "higher_ber_frames": 19,
+          "exact_tie_frames": 1,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.00634765625,
+            0.00634765625
+          ],
+          "lower_ber_frames": 7,
+          "higher_ber_frames": 23,
+          "exact_tie_frames": 2,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.012424045138888888,
+            0.012424045138888888
+          ],
+          "lower_ber_frames": 5,
+          "higher_ber_frames": 26,
+          "exact_tie_frames": 1,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "awgn",
+      "spacing": 4,
+      "ebn0_db": 10,
+      "frames": 32,
+      "noise_axis_ratios": [
+        0.996847263787004,
+        0.9991031215216244
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 18432,
+          "errors": 4,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.00021701388888888888,
+            0.00021701388888888888
+          ],
+          "nmse": 0.0,
+          "evm": 0.2742295846496089,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.34640000000000004,
+          "estimate_detect_p95_ms": 0.5884
+        },
+        "ls-linear": {
+          "planned_bits": 18432,
+          "errors": 5,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0002712673611111111,
+            0.0002712673611111111
+          ],
+          "nmse": 0.011124944379384367,
+          "evm": 0.29507638650631557,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.40545,
+          "estimate_detect_p95_ms": 0.6218
+        },
+        "dft-ls": {
+          "planned_bits": 18432,
+          "errors": 6,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0003255208333333333,
+            0.0003255208333333333
+          ],
+          "nmse": 0.005594804060951669,
+          "evm": 0.2854094325954504,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.40665,
+          "estimate_detect_p95_ms": 2.131
+        },
+        "lmmse": {
+          "planned_bits": 18432,
+          "errors": 5,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0002712673611111111,
+            0.0002712673611111111
+          ],
+          "nmse": 0.0029155005764263295,
+          "evm": 0.28184985364398335,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.50485,
+          "estimate_detect_p95_ms": 2.2747
+        },
+        "residual-cnn": {
+          "planned_bits": 18432,
+          "errors": 6,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0003255208333333333,
+            0.0003255208333333333
+          ],
+          "nmse": 0.01049070450067472,
+          "evm": 0.30905583885112187,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.402,
+          "estimate_detect_p95_ms": 1.8025
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            5.425347222222222e-05,
+            5.425347222222222e-05
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 1,
+          "exact_tie_frames": 31,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 1,
+          "higher_ber_frames": 1,
+          "exact_tie_frames": 30,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            5.425347222222222e-05,
+            5.425347222222222e-05
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 1,
+          "exact_tie_frames": 31,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.00010850694444444444,
+            0.00010850694444444444
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 2,
+          "exact_tie_frames": 30,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "awgn",
+      "spacing": 4,
+      "ebn0_db": 20,
+      "frames": 32,
+      "noise_axis_ratios": [
+        1.0004497139160482,
+        0.9878127787960107
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 18432,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.0,
+          "evm": 0.0869167394410692,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.35919999999999996,
+          "estimate_detect_p95_ms": 0.5833
+        },
+        "ls-linear": {
+          "planned_bits": 18432,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.0010686897803413625,
+          "evm": 0.09276627694606883,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.41315,
+          "estimate_detect_p95_ms": 0.6287
+        },
+        "dft-ls": {
+          "planned_bits": 18432,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.0005859925450963328,
+          "evm": 0.09003418503892092,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.3516,
+          "estimate_detect_p95_ms": 2.075
+        },
+        "lmmse": {
+          "planned_bits": 18432,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.0003062272355641053,
+          "evm": 0.08894763968851781,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.5013,
+          "estimate_detect_p95_ms": 2.2152
+        },
+        "residual-cnn": {
+          "planned_bits": 18432,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.002869853104212458,
+          "evm": 0.10660172914256222,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.4032499999999999,
+          "estimate_detect_p95_ms": 1.8531
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "awgn",
+      "spacing": 4,
+      "ebn0_db": 30,
+      "frames": 32,
+      "noise_axis_ratios": [
+        0.9862402869054315,
+        0.990483985852309
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 18432,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.0,
+          "evm": 0.027364228557315642,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.34355,
+          "estimate_detect_p95_ms": 0.5281
+        },
+        "ls-linear": {
+          "planned_bits": 18432,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.00011746074730210193,
+          "evm": 0.029346442024631086,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.40974999999999995,
+          "estimate_detect_p95_ms": 0.6287
+        },
+        "dft-ls": {
+          "planned_bits": 18432,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 6.637168135333518e-05,
+          "evm": 0.028451698669230994,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.3728,
+          "estimate_detect_p95_ms": 2.1341
+        },
+        "lmmse": {
+          "planned_bits": 18432,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 5.470799384871255e-05,
+          "evm": 0.028402913735038005,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.46905,
+          "estimate_detect_p95_ms": 2.2457
+        },
+        "residual-cnn": {
+          "planned_bits": 18432,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.0021696424810573422,
+          "evm": 0.057045642121984264,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.39035,
+          "estimate_detect_p95_ms": 1.8591
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "awgn",
+      "spacing": 8,
+      "ebn0_db": 0,
+      "frames": 32,
+      "noise_axis_ratios": [
+        1.0112208481697775,
+        0.9851293447985267
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 21504,
+          "errors": 2271,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.10560825892857142,
+            0.10560825892857142
+          ],
+          "nmse": 0.0,
+          "evm": 0.8019541871112126,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.375,
+          "estimate_detect_p95_ms": 0.5768
+        },
+        "ls-linear": {
+          "planned_bits": 21504,
+          "errors": 2613,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.12151227678571429,
+            0.12151227678571429
+          ],
+          "nmse": 0.09977887994724814,
+          "evm": 0.908036357028969,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.4236,
+          "estimate_detect_p95_ms": 0.6488
+        },
+        "dft-ls": {
+          "planned_bits": 21504,
+          "errors": 2639,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.12272135416666667,
+            0.12272135416666667
+          ],
+          "nmse": 0.10345452899348259,
+          "evm": 0.9518605573296457,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.14975,
+          "estimate_detect_p95_ms": 1.8045
+        },
+        "lmmse": {
+          "planned_bits": 21504,
+          "errors": 2419,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.1124906994047619,
+            0.1124906994047619
+          ],
+          "nmse": 0.04270266494315145,
+          "evm": 0.8700791218450117,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.82065,
+          "estimate_detect_p95_ms": 1.2479
+        },
+        "residual-cnn": {
+          "planned_bits": 21504,
+          "errors": 2616,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.12165178571428571,
+            0.12165178571428571
+          ],
+          "nmse": 0.08762331047395729,
+          "evm": 1.037298437260901,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.39765,
+          "estimate_detect_p95_ms": 1.872
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            0.00013950892857142856,
+            0.00013950892857142856
+          ],
+          "lower_ber_frames": 14,
+          "higher_ber_frames": 14,
+          "exact_tie_frames": 4,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            -0.0010695684523809525,
+            -0.0010695684523809525
+          ],
+          "lower_ber_frames": 16,
+          "higher_ber_frames": 13,
+          "exact_tie_frames": 3,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.00916108630952381,
+            0.00916108630952381
+          ],
+          "lower_ber_frames": 5,
+          "higher_ber_frames": 25,
+          "exact_tie_frames": 2,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.016043526785714284,
+            0.016043526785714284
+          ],
+          "lower_ber_frames": 2,
+          "higher_ber_frames": 30,
+          "exact_tie_frames": 0,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "awgn",
+      "spacing": 8,
+      "ebn0_db": 10,
+      "frames": 32,
+      "noise_axis_ratios": [
+        1.0026205707431606,
+        1.0104963954654358
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 21504,
+          "errors": 2,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            9.300595238095238e-05,
+            9.300595238095238e-05
+          ],
+          "nmse": 0.0,
+          "evm": 0.2535649647258121,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.37315,
+          "estimate_detect_p95_ms": 0.5807
+        },
+        "ls-linear": {
+          "planned_bits": 21504,
+          "errors": 3,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.00013950892857142856,
+            0.00013950892857142856
+          ],
+          "nmse": 0.010787054839440043,
+          "evm": 0.27586243630029317,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.42185,
+          "estimate_detect_p95_ms": 0.6628
+        },
+        "dft-ls": {
+          "planned_bits": 21504,
+          "errors": 2,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            9.300595238095238e-05,
+            9.300595238095238e-05
+          ],
+          "nmse": 0.011793695270354034,
+          "evm": 0.27841631991201377,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.1438,
+          "estimate_detect_p95_ms": 1.8072
+        },
+        "lmmse": {
+          "planned_bits": 21504,
+          "errors": 2,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            9.300595238095238e-05,
+            9.300595238095238e-05
+          ],
+          "nmse": 0.006018104117368285,
+          "evm": 0.26917367881345455,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.8135,
+          "estimate_detect_p95_ms": 1.2205
+        },
+        "residual-cnn": {
+          "planned_bits": 21504,
+          "errors": 3,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.00013950892857142856,
+            0.00013950892857142856
+          ],
+          "nmse": 0.01666485578420876,
+          "evm": 0.30919328565323323,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.3820999999999999,
+          "estimate_detect_p95_ms": 1.9404
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            4.650297619047619e-05,
+            4.650297619047619e-05
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 1,
+          "exact_tie_frames": 31,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            4.650297619047619e-05,
+            4.650297619047619e-05
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 1,
+          "exact_tie_frames": 31,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            4.650297619047619e-05,
+            4.650297619047619e-05
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 1,
+          "exact_tie_frames": 31,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "awgn",
+      "spacing": 8,
+      "ebn0_db": 20,
+      "frames": 32,
+      "noise_axis_ratios": [
+        1.0039778307385712,
+        0.9923081606215739
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 21504,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.0,
+          "evm": 0.07999138890212074,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.37175,
+          "estimate_detect_p95_ms": 0.5855
+        },
+        "ls-linear": {
+          "planned_bits": 21504,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.0010536807407831234,
+          "evm": 0.0862505403110438,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.42385,
+          "estimate_detect_p95_ms": 0.63
+        },
+        "dft-ls": {
+          "planned_bits": 21504,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.0009931353147404598,
+          "evm": 0.08575991385412374,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.1572,
+          "estimate_detect_p95_ms": 1.849
+        },
+        "lmmse": {
+          "planned_bits": 21504,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.0005955575943678496,
+          "evm": 0.08422676675543798,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.82545,
+          "estimate_detect_p95_ms": 1.187
+        },
+        "residual-cnn": {
+          "planned_bits": 21504,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.007540079434601569,
+          "evm": 0.1296707430063561,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.4298,
+          "estimate_detect_p95_ms": 1.8825
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "awgn",
+      "spacing": 8,
+      "ebn0_db": 30,
+      "frames": 32,
+      "noise_axis_ratios": [
+        1.0056963139423516,
+        1.0014639935310763
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 21504,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.0,
+          "evm": 0.025443337797107578,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.37165000000000004,
+          "estimate_detect_p95_ms": 0.5882
+        },
+        "ls-linear": {
+          "planned_bits": 21504,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 9.644236873574528e-05,
+          "evm": 0.02729085491731087,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.42725,
+          "estimate_detect_p95_ms": 0.659
+        },
+        "dft-ls": {
+          "planned_bits": 21504,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 9.276234353605073e-05,
+          "evm": 0.02729559919926589,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.1492499999999999,
+          "estimate_detect_p95_ms": 1.3822
+        },
+        "lmmse": {
+          "planned_bits": 21504,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.00012061663759756956,
+          "evm": 0.028141637655249175,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.8028500000000001,
+          "estimate_detect_p95_ms": 1.0334
+        },
+        "residual-cnn": {
+          "planned_bits": 21504,
+          "errors": 0,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0,
+            0.0
+          ],
+          "nmse": 0.006364351465183547,
+          "evm": 0.09186430514898515,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.3719000000000001,
+          "estimate_detect_p95_ms": 1.8188
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.0,
+            0.0
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 0,
+          "exact_tie_frames": 32,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "rayleigh",
+      "spacing": 4,
+      "ebn0_db": 0,
+      "frames": 32,
+      "noise_axis_ratios": [
+        1.0136600287555055,
+        0.9874037737908689
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 18432,
+          "errors": 3312,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.1796875,
+            0.1796875
+          ],
+          "nmse": 0.0,
+          "evm": 2.807282044651888,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.344,
+          "estimate_detect_p95_ms": 0.5687
+        },
+        "ls-linear": {
+          "planned_bits": 18432,
+          "errors": 3762,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.2041015625,
+            0.2041015625
+          ],
+          "nmse": 0.11293788576451487,
+          "evm": 2.8770446732733514,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.41285,
+          "estimate_detect_p95_ms": 0.5017
+        },
+        "dft-ls": {
+          "planned_bits": 18432,
+          "errors": 3589,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.19471571180555555,
+            0.19471571180555555
+          ],
+          "nmse": 0.05751652585276739,
+          "evm": 2.960488870466216,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.38985,
+          "estimate_detect_p95_ms": 2.0904
+        },
+        "lmmse": {
+          "planned_bits": 18432,
+          "errors": 3429,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.18603515625,
+            0.18603515625
+          ],
+          "nmse": 0.02858100171027118,
+          "evm": 2.8394004330296028,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.48795,
+          "estimate_detect_p95_ms": 2.2828
+        },
+        "residual-cnn": {
+          "planned_bits": 18432,
+          "errors": 3656,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.19835069444444445,
+            0.19835069444444445
+          ],
+          "nmse": 0.07298107220188171,
+          "evm": 3.8305830598170023,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.4153,
+          "estimate_detect_p95_ms": 1.7222
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            -0.005750868055555556,
+            -0.005750868055555556
+          ],
+          "lower_ber_frames": 22,
+          "higher_ber_frames": 6,
+          "exact_tie_frames": 4,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.003634982638888889,
+            0.003634982638888889
+          ],
+          "lower_ber_frames": 13,
+          "higher_ber_frames": 17,
+          "exact_tie_frames": 2,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.012315538194444444,
+            0.012315538194444444
+          ],
+          "lower_ber_frames": 6,
+          "higher_ber_frames": 25,
+          "exact_tie_frames": 1,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.018663194444444444,
+            0.018663194444444444
+          ],
+          "lower_ber_frames": 4,
+          "higher_ber_frames": 25,
+          "exact_tie_frames": 3,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "rayleigh",
+      "spacing": 4,
+      "ebn0_db": 10,
+      "frames": 32,
+      "noise_axis_ratios": [
+        1.0122905618395954,
+        0.9975677142986528
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 18432,
+          "errors": 654,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.035481770833333336,
+            0.035481770833333336
+          ],
+          "nmse": 0.0,
+          "evm": 2.257074221613052,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.3462,
+          "estimate_detect_p95_ms": 0.5414
+        },
+        "ls-linear": {
+          "planned_bits": 18432,
+          "errors": 776,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.04210069444444445,
+            0.04210069444444445
+          ],
+          "nmse": 0.01616199738879875,
+          "evm": 0.8974463049884095,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.4094,
+          "estimate_detect_p95_ms": 0.637
+        },
+        "dft-ls": {
+          "planned_bits": 18432,
+          "errors": 714,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.038736979166666664,
+            0.038736979166666664
+          ],
+          "nmse": 0.006165702788810577,
+          "evm": 0.8110447374180964,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.3559,
+          "estimate_detect_p95_ms": 2.1236
+        },
+        "lmmse": {
+          "planned_bits": 18432,
+          "errors": 670,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.03634982638888889,
+            0.03634982638888889
+          ],
+          "nmse": 0.0031883517829560163,
+          "evm": 1.424935530959121,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.4898,
+          "estimate_detect_p95_ms": 2.4661
+        },
+        "residual-cnn": {
+          "planned_bits": 18432,
+          "errors": 734,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.03982204861111111,
+            0.03982204861111111
+          ],
+          "nmse": 0.012913226334381299,
+          "evm": 0.9220571022320805,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.4,
+          "estimate_detect_p95_ms": 1.8422
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            -0.0022786458333333335,
+            -0.0022786458333333335
+          ],
+          "lower_ber_frames": 16,
+          "higher_ber_frames": 9,
+          "exact_tie_frames": 7,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.0010850694444444445,
+            0.0010850694444444445
+          ],
+          "lower_ber_frames": 8,
+          "higher_ber_frames": 14,
+          "exact_tie_frames": 10,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.003472222222222222,
+            0.003472222222222222
+          ],
+          "lower_ber_frames": 8,
+          "higher_ber_frames": 17,
+          "exact_tie_frames": 7,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.004340277777777778,
+            0.004340277777777778
+          ],
+          "lower_ber_frames": 8,
+          "higher_ber_frames": 18,
+          "exact_tie_frames": 6,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "rayleigh",
+      "spacing": 4,
+      "ebn0_db": 20,
+      "frames": 32,
+      "noise_axis_ratios": [
+        1.010246086606593,
+        0.9980650502218695
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 18432,
+          "errors": 65,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0035264756944444445,
+            0.0035264756944444445
+          ],
+          "nmse": 0.0,
+          "evm": 0.26082861303607935,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.34550000000000003,
+          "estimate_detect_p95_ms": 0.5229
+        },
+        "ls-linear": {
+          "planned_bits": 18432,
+          "errors": 85,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.004611545138888889,
+            0.004611545138888889
+          ],
+          "nmse": 0.005582937844252447,
+          "evm": 0.2757355449357424,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.41095000000000004,
+          "estimate_detect_p95_ms": 0.4954
+        },
+        "dft-ls": {
+          "planned_bits": 18432,
+          "errors": 76,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.004123263888888889,
+            0.004123263888888889
+          ],
+          "nmse": 0.000642624417087545,
+          "evm": 0.4081829307116941,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.37975,
+          "estimate_detect_p95_ms": 2.1048
+        },
+        "lmmse": {
+          "planned_bits": 18432,
+          "errors": 57,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0030924479166666665,
+            0.0030924479166666665
+          ],
+          "nmse": 0.0005246896433891031,
+          "evm": 0.28061450413814,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.4852500000000002,
+          "estimate_detect_p95_ms": 2.2447
+        },
+        "residual-cnn": {
+          "planned_bits": 18432,
+          "errors": 93,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.005045572916666667,
+            0.005045572916666667
+          ],
+          "nmse": 0.003949631162698269,
+          "evm": 0.2537006521627912,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.40755,
+          "estimate_detect_p95_ms": 1.7796
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            0.00043402777777777775,
+            0.00043402777777777775
+          ],
+          "lower_ber_frames": 7,
+          "higher_ber_frames": 9,
+          "exact_tie_frames": 16,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.0009223090277777778,
+            0.0009223090277777778
+          ],
+          "lower_ber_frames": 2,
+          "higher_ber_frames": 9,
+          "exact_tie_frames": 21,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.001953125,
+            0.001953125
+          ],
+          "lower_ber_frames": 1,
+          "higher_ber_frames": 12,
+          "exact_tie_frames": 19,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.0015190972222222222,
+            0.0015190972222222222
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 11,
+          "exact_tie_frames": 21,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "rayleigh",
+      "spacing": 4,
+      "ebn0_db": 30,
+      "frames": 32,
+      "noise_axis_ratios": [
+        0.9885041460928803,
+        1.0024491274828682
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 18432,
+          "errors": 9,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.00048828125,
+            0.00048828125
+          ],
+          "nmse": 0.0,
+          "evm": 0.08871762559681749,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.3469,
+          "estimate_detect_p95_ms": 0.4715
+        },
+        "ls-linear": {
+          "planned_bits": 18432,
+          "errors": 22,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.001193576388888889,
+            0.001193576388888889
+          ],
+          "nmse": 0.005055174277529537,
+          "evm": 0.19879862854859937,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.41075,
+          "estimate_detect_p95_ms": 0.6223
+        },
+        "dft-ls": {
+          "planned_bits": 18432,
+          "errors": 10,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0005425347222222222,
+            0.0005425347222222222
+          ],
+          "nmse": 6.790184636866738e-05,
+          "evm": 0.0913038527369708,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.34375,
+          "estimate_detect_p95_ms": 2.0748
+        },
+        "lmmse": {
+          "planned_bits": 18432,
+          "errors": 10,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0005425347222222222,
+            0.0005425347222222222
+          ],
+          "nmse": 0.00018878188056447643,
+          "evm": 0.09507307192904274,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.46365,
+          "estimate_detect_p95_ms": 2.2036
+        },
+        "residual-cnn": {
+          "planned_bits": 18432,
+          "errors": 38,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0020616319444444445,
+            0.0020616319444444445
+          ],
+          "nmse": 0.002628442467474855,
+          "evm": 0.19850481225109134,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.39735,
+          "estimate_detect_p95_ms": 1.7904
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            0.0008680555555555555,
+            0.0008680555555555555
+          ],
+          "lower_ber_frames": 2,
+          "higher_ber_frames": 4,
+          "exact_tie_frames": 26,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.0015190972222222222,
+            0.0015190972222222222
+          ],
+          "lower_ber_frames": 1,
+          "higher_ber_frames": 8,
+          "exact_tie_frames": 23,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.0015190972222222222,
+            0.0015190972222222222
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 7,
+          "exact_tie_frames": 25,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.0015733506944444445,
+            0.0015733506944444445
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 8,
+          "exact_tie_frames": 24,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "rayleigh",
+      "spacing": 8,
+      "ebn0_db": 0,
+      "frames": 32,
+      "noise_axis_ratios": [
+        1.0036660833543054,
+        1.0075461042835085
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 21504,
+          "errors": 3668,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.17057291666666666,
+            0.17057291666666666
+          ],
+          "nmse": 0.0,
+          "evm": 2.0725844326288936,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.37745,
+          "estimate_detect_p95_ms": 0.5752
+        },
+        "ls-linear": {
+          "planned_bits": 21504,
+          "errors": 4293,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.19963727678571427,
+            0.19963727678571427
+          ],
+          "nmse": 0.13930957509570394,
+          "evm": 2.349688128343612,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.4383,
+          "estimate_detect_p95_ms": 0.7861
+        },
+        "dft-ls": {
+          "planned_bits": 21504,
+          "errors": 4063,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.18894159226190477,
+            0.18894159226190477
+          ],
+          "nmse": 0.10115512485298264,
+          "evm": 1.827212893224895,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.2079,
+          "estimate_detect_p95_ms": 1.8841
+        },
+        "lmmse": {
+          "planned_bits": 21504,
+          "errors": 3924,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.18247767857142858,
+            0.18247767857142858
+          ],
+          "nmse": 0.04718757075105202,
+          "evm": 4.400300526657841,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.86205,
+          "estimate_detect_p95_ms": 1.2916
+        },
+        "residual-cnn": {
+          "planned_bits": 21504,
+          "errors": 4195,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.19507998511904762,
+            0.19507998511904762
+          ],
+          "nmse": 0.11084081851750632,
+          "evm": 19.31190831349291,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.4505,
+          "estimate_detect_p95_ms": 1.9316
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            -0.004557291666666667,
+            -0.004557291666666667
+          ],
+          "lower_ber_frames": 18,
+          "higher_ber_frames": 14,
+          "exact_tie_frames": 0,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.006138392857142857,
+            0.006138392857142857
+          ],
+          "lower_ber_frames": 9,
+          "higher_ber_frames": 21,
+          "exact_tie_frames": 2,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.012602306547619048,
+            0.012602306547619048
+          ],
+          "lower_ber_frames": 5,
+          "higher_ber_frames": 26,
+          "exact_tie_frames": 1,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.024507068452380952,
+            0.024507068452380952
+          ],
+          "lower_ber_frames": 1,
+          "higher_ber_frames": 31,
+          "exact_tie_frames": 0,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "rayleigh",
+      "spacing": 8,
+      "ebn0_db": 10,
+      "frames": 32,
+      "noise_axis_ratios": [
+        0.9957482620841311,
+        1.0007112222972716
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 21504,
+          "errors": 549,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.025530133928571428,
+            0.025530133928571428
+          ],
+          "nmse": 0.0,
+          "evm": 0.6577086477501526,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.3748,
+          "estimate_detect_p95_ms": 0.587
+        },
+        "ls-linear": {
+          "planned_bits": 21504,
+          "errors": 941,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.043759300595238096,
+            0.043759300595238096
+          ],
+          "nmse": 0.04410269492555405,
+          "evm": 1.0101328904913907,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.43845,
+          "estimate_detect_p95_ms": 0.6529
+        },
+        "dft-ls": {
+          "planned_bits": 21504,
+          "errors": 628,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.029203869047619048,
+            0.029203869047619048
+          ],
+          "nmse": 0.010312454798011735,
+          "evm": 0.7088477292905234,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.1873,
+          "estimate_detect_p95_ms": 1.8218
+        },
+        "lmmse": {
+          "planned_bits": 21504,
+          "errors": 602,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.027994791666666668,
+            0.027994791666666668
+          ],
+          "nmse": 0.005838021748379627,
+          "evm": 0.711542535826065,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.82575,
+          "estimate_detect_p95_ms": 1.223
+        },
+        "residual-cnn": {
+          "planned_bits": 21504,
+          "errors": 819,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0380859375,
+            0.0380859375
+          ],
+          "nmse": 0.03080302108305885,
+          "evm": 0.8687746188732379,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.47305,
+          "estimate_detect_p95_ms": 1.8479
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            -0.005673363095238095,
+            -0.005673363095238095
+          ],
+          "lower_ber_frames": 17,
+          "higher_ber_frames": 9,
+          "exact_tie_frames": 6,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.008882068452380952,
+            0.008882068452380952
+          ],
+          "lower_ber_frames": 7,
+          "higher_ber_frames": 18,
+          "exact_tie_frames": 7,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.010091145833333334,
+            0.010091145833333334
+          ],
+          "lower_ber_frames": 6,
+          "higher_ber_frames": 23,
+          "exact_tie_frames": 3,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.012555803571428572,
+            0.012555803571428572
+          ],
+          "lower_ber_frames": 3,
+          "higher_ber_frames": 25,
+          "exact_tie_frames": 4,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "rayleigh",
+      "spacing": 8,
+      "ebn0_db": 20,
+      "frames": 32,
+      "noise_axis_ratios": [
+        0.983406230635702,
+        1.012612774093757
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 21504,
+          "errors": 61,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0028366815476190475,
+            0.0028366815476190475
+          ],
+          "nmse": 0.0,
+          "evm": 0.2035791958905822,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.3821,
+          "estimate_detect_p95_ms": 0.6284
+        },
+        "ls-linear": {
+          "planned_bits": 21504,
+          "errors": 318,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.014787946428571428,
+            0.014787946428571428
+          ],
+          "nmse": 0.03084861399368689,
+          "evm": 0.6094513308208007,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.436,
+          "estimate_detect_p95_ms": 0.6701
+        },
+        "dft-ls": {
+          "planned_bits": 21504,
+          "errors": 64,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.002976190476190476,
+            0.002976190476190476
+          ],
+          "nmse": 0.0009406174051296715,
+          "evm": 0.24120361269168222,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.16715,
+          "estimate_detect_p95_ms": 1.9644
+        },
+        "lmmse": {
+          "planned_bits": 21504,
+          "errors": 62,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.002883184523809524,
+            0.002883184523809524
+          ],
+          "nmse": 0.000997327607225351,
+          "evm": 0.2260230095194156,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.8411500000000001,
+          "estimate_detect_p95_ms": 1.2466
+        },
+        "residual-cnn": {
+          "planned_bits": 21504,
+          "errors": 232,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.010788690476190476,
+            0.010788690476190476
+          ],
+          "nmse": 0.018879254603478387,
+          "evm": 0.45550009692260424,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.48705,
+          "estimate_detect_p95_ms": 2.0068
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            -0.003999255952380952,
+            -0.003999255952380952
+          ],
+          "lower_ber_frames": 7,
+          "higher_ber_frames": 8,
+          "exact_tie_frames": 17,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.0078125,
+            0.0078125
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 15,
+          "exact_tie_frames": 17,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.007905505952380952,
+            0.007905505952380952
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 16,
+          "exact_tie_frames": 16,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.007952008928571428,
+            0.007952008928571428
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 16,
+          "exact_tie_frames": 16,
+          "unresolved_frames": 0
+        }
+      }
+    },
+    {
+      "channel": "rayleigh",
+      "spacing": 8,
+      "ebn0_db": 30,
+      "frames": 32,
+      "noise_axis_ratios": [
+        0.9867816642122621,
+        0.9956489180827919
+      ],
+      "methods": {
+        "perfect-csi": {
+          "planned_bits": 21504,
+          "errors": 10,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0004650297619047619,
+            0.0004650297619047619
+          ],
+          "nmse": 0.0,
+          "evm": 0.0916424320085802,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.37429999999999997,
+          "estimate_detect_p95_ms": 0.5416
+        },
+        "ls-linear": {
+          "planned_bits": 21504,
+          "errors": 615,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.028599330357142856,
+            0.028599330357142856
+          ],
+          "nmse": 0.06534715280404668,
+          "evm": 0.6792777182059664,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.42135,
+          "estimate_detect_p95_ms": 0.4792
+        },
+        "dft-ls": {
+          "planned_bits": 21504,
+          "errors": 10,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0004650297619047619,
+            0.0004650297619047619
+          ],
+          "nmse": 8.469536085081136e-05,
+          "evm": 0.0905955446268085,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.16755,
+          "estimate_detect_p95_ms": 1.7471
+        },
+        "lmmse": {
+          "planned_bits": 21504,
+          "errors": 11,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.0005115327380952381,
+            0.0005115327380952381
+          ],
+          "nmse": 0.0007283461230409974,
+          "evm": 0.17567040069112672,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 0.8324,
+          "estimate_detect_p95_ms": 1.2678
+        },
+        "residual-cnn": {
+          "planned_bits": 21504,
+          "errors": 363,
+          "unknown": 0,
+          "failed": 0,
+          "reasons": {},
+          "ber": [
+            0.016880580357142856,
+            0.016880580357142856
+          ],
+          "nmse": 0.03646468041032624,
+          "evm": 0.5704628635750195,
+          "nmse_coverage": 1.0,
+          "evm_coverage": 1.0,
+          "estimate_detect_p50_ms": 1.43645,
+          "estimate_detect_p95_ms": 1.8972
+        }
+      },
+      "pairs": {
+        "ls-linear": {
+          "ber_difference": [
+            -0.01171875,
+            -0.01171875
+          ],
+          "lower_ber_frames": 15,
+          "higher_ber_frames": 2,
+          "exact_tie_frames": 15,
+          "unresolved_frames": 0
+        },
+        "dft-ls": {
+          "ber_difference": [
+            0.016415550595238096,
+            0.016415550595238096
+          ],
+          "lower_ber_frames": 1,
+          "higher_ber_frames": 14,
+          "exact_tie_frames": 17,
+          "unresolved_frames": 0
+        },
+        "lmmse": {
+          "ber_difference": [
+            0.01636904761904762,
+            0.01636904761904762
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 15,
+          "exact_tie_frames": 17,
+          "unresolved_frames": 0
+        },
+        "perfect-csi": {
+          "ber_difference": [
+            0.016415550595238096,
+            0.016415550595238096
+          ],
+          "lower_ber_frames": 0,
+          "higher_ber_frames": 14,
+          "exact_tie_frames": 18,
+          "unresolved_frames": 0
+        }
+      }
+    }
+  ]
+}
