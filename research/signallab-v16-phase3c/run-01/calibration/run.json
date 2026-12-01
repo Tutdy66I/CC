@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "error": null,
+  "frames": 192,
+  "raw_sha256": "a4e3ad0ad1422ec0da7a1f03b243ae28b3c7da19fa9598feddfb10c870eb9f48",
+  "plan_sha256": "e37dfa7d4e9ba493f85f80a92064196f00718d0abc3416233ecd116c1d9faed5",
+  "frozen_checkpoint_sha256": "fa60d0ea5531deee4c9d0e6994f968a8a8772c863e5ec5a73633e99203400f65",
+  "frozen_prior_sha256": "7f5ccb5f823d511f20ecda7732ffabc144d5b94c69a64556c20c46d122681bb3",
+  "wall_seconds": 8.95105929998681,
+  "peak_bytes": 312782848,
+  "selected_sha256": "c53e8d01d5038660e06713ba3d8323cd5a255004de21f3758cd1777708164328"
+}
