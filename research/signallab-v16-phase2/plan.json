@@ -1,0 +1,63 @@
+{
+  "schema": "signallab-v16-phase2-dev-1",
+  "base": "905e288599234096d2ca447f9607872350220035",
+  "python": "3.14.10",
+  "torch": "2.15.0+cpu",
+  "fft": 128,
+  "cp": 16,
+  "symbols": 4,
+  "spacings": [4, 8],
+  "ebn0_db": [0, 10, 20, 30],
+  "energy": "total-eb",
+  "train": {
+    "root": 161200101,
+    "channels": ["rayleigh"],
+    "per_cell": 256,
+    "frames": 2048
+  },
+  "validation": {
+    "root": 161200201,
+    "channels": ["rayleigh"],
+    "per_cell": 64,
+    "frames": 512
+  },
+  "holdout": {
+    "root": 161200301,
+    "channels": ["awgn", "rayleigh"],
+    "per_cell": 32,
+    "frames": 512
+  },
+  "model": {
+    "seed": 161200401,
+    "shuffle_seed": 161200501,
+    "channels": 32,
+    "blocks": 3,
+    "parameters": 19234,
+    "maximum_parameters": 30000
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "batch": 64,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "betas": [0.9, 0.999],
+    "epsilon": 1e-8,
+    "epochs": 12,
+    "patience": 4,
+    "min_delta": 0.00001
+  },
+  "limits": {
+    "intraop_threads": 4,
+    "interop_threads": 1,
+    "total_wall_seconds": 1800,
+    "process_peak_bytes": 2147483648
+  },
+  "lmmse": {
+    "shrinkage": 0.05
+  },
+  "evaluation": {
+    "reference": "dft-ls",
+    "cnn_pairs": ["ls-linear", "dft-ls", "lmmse", "perfect-csi"],
+    "timing": "single frame, estimation and common ZF/QPSK/counting; no plot or extra scoring"
+  }
+}
