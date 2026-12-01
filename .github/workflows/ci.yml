@@ -13,9 +13,39 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
+  quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: react-app
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: react-app/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Share the production test build
+        uses: actions/upload-artifact@v5
+        with:
+          name: signallab-test-build
+          path: |
+            react-app/dist/
+            react-app/.server-build/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  math-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: react-app
@@ -111,24 +141,111 @@ jobs:
         run: npm run test:ofdm-study
         env:
           SIGNALLAB_PYTHON: python3
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm run test:e2e
-      - name: Account sync browser regression with synthetic Supabase responses
-        run: npm run test:cloud
       - name: BER benchmark and exact result parity
         run: npm run benchmark:ber -- --output benchmark-results.json
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: signallab-validation
+          name: signallab-ber-benchmark
+          path: react-app/benchmark-results.json
+          retention-days: 7
+
+  browser:
+    name: Browser (${{ matrix.suite }})
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    # Keep in sync with @playwright/test. The official image includes the
+    # matching Chromium, Firefox and WebKit binaries and system libraries.
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble@sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f
+      options: --ipc=host
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: e2e
+            artifact: signallab-validation
+          - suite: cloud
+            artifact: signallab-cloud-validation
+    defaults:
+      run:
+        working-directory: react-app
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: react-app/package-lock.json
+      - run: npm ci
+      - uses: actions/download-artifact@v6
+        if: matrix.suite == 'e2e'
+        with:
+          name: signallab-test-build
+          path: react-app
+      - name: Cross-browser end-to-end tests
+        if: matrix.suite == 'e2e'
+        run: npm run test:e2e
+      - name: Account sync browser regression with synthetic Supabase responses
+        if: matrix.suite == 'cloud'
+        run: npm run test:cloud -- --reporter=list,html
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ matrix.artifact }}
           path: |
             react-app/playwright-report/
             react-app/test-results/
-            react-app/benchmark-results.json
           retention-days: 7
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: react-app
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: react-app/package-lock.json
+      - name: Audit development and production dependency trees
+        shell: bash
+        run: |
+          mkdir -p test-results/security
+          full=0
+          production=0
+          npm audit --audit-level=moderate --json --registry=https://registry.npmjs.org > test-results/security/full.json || full=$?
+          npm audit --omit=dev --audit-level=low --json --registry=https://registry.npmjs.org > test-results/security/production.json || production=$?
+          echo "npm audit exit codes — full: $full, production: $production"
+          test "$full" -eq 0 && test "$production" -eq 0
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: signallab-dependency-audit
+          path: react-app/test-results/security/
+          retention-days: 7
+
+  verify:
+    # master branch protection requires this exact check name.
+    needs: [quality, math-evidence, browser, security]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require success from every prerequisite
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: jq -e 'length == 4 and all(.[]; .result == "success")' <<< "$RESULTS"
 
   pages-build:
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
