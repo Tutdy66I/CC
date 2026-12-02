@@ -1,356 +1,138 @@
-name: SignalLab engineering CI
-
+name: E1-CI-S environment measurement
 on:
   push:
-  pull_request:
-  workflow_dispatch:
-
+    branches: [codex/signallab-e1-ci-s-measure]
 permissions:
   contents: read
-
-concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  quality:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: react-app
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: react-app/package-lock.json
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run build
-      - name: Share the production test build
-        uses: actions/upload-artifact@v5
-        with:
-          name: signallab-test-build
-          path: |
-            react-app/dist/
-            react-app/.server-build/
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 1
-
-  math-evidence:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      SIGNALLAB_CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-    defaults:
-      run:
-        working-directory: react-app
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: react-app/package-lock.json
-      - name: Verify archived research inventory
-        run: |
-          git fetch --no-tags --depth=1 origin 49953adbd335f63aaec7fbf1be698955ea0a2e4b
-          python3 -I -B scripts/engineering-runtime.py history
-      - run: npm ci
-      - run: npm test
-      - name: Validate and preserve round-two public evidence
-        run: |
-          python3 -I -B scripts/v15-round2-evidence-selftest.py
-          python3 -I -B scripts/engineering-runtime.py produce round-two
-      - name: Upload round-two public evidence
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v5
-        with:
-          name: round-two-public-evidence
-          path: react-app/.test-build/round2-public-evidence/
-          include-hidden-files: true
-          retention-days: 14
-      - name: Public numeric audit and fail-closed coverage checks
-        run: |
-          python3 -I -B scripts/v15-numeric-public-selftest.py
-          python3 -I -B scripts/v15-numeric-ci-selftest.py
-          python3 -I -B scripts/engineering-runtime.py produce numeric
-      - name: Preserve public numeric audit evidence
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v5
-        with:
-          name: public-numeric-audit
-          path: react-app/.test-build/numeric-public/
-          include-hidden-files: true
-          retention-days: 7
-      - name: Verify the current engineering runtime inventory
-        run: |
-          python3 -I -B scripts/engineering-runtime.py current
-          python3 -I -B scripts/engineering-runtime-selftest.py
-      - name: Preserve historical verification and engineering runtime evidence
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v5
-        with:
-          name: signallab-engineering-runtime-v1
-          path: react-app/.test-build/engineering-runtime/
-          include-hidden-files: true
-          retention-days: 14
-      - name: Test synthetic public evidence offline restore
-        run: python3 -I -B scripts/v15-public-evidence-archive-ci.py
-      - name: Preserve synthetic restore prototype results
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v5
-        with:
-          name: public-evidence-restore-prototype
-          path: react-app/.test-build/public-evidence-restore-prototype/
-          include-hidden-files: true
-          retention-days: 14
-      - name: Verify fixed synthetic archive independently
-        run: python3 -I -B scripts/v15-synthetic-independent-ci.py
-      - name: Preserve synthetic replay objects
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v5
-        with:
-          name: synthetic-independent-replay
-          path: react-app/.test-build/synthetic-independent-replay/
-          include-hidden-files: true
-          retention-days: 14
-      - name: Independent OFDM DFT, FIR, Toeplitz and scalar receiver references
-        run: npm run test:ofdm-reference
-        env:
-          SIGNALLAB_PYTHON: python3
-      - name: Independent comb pilot interpolation and frame energy references
-        run: npm run test:ofdm-comb-reference
-        env:
-          SIGNALLAB_PYTHON: python3
-      - name: Independent OFDM synchronization P1 vectors
-        run: npm run test:ofdm-sync-reference
-        env:
-          SIGNALLAB_PYTHON: python3
-      - name: v1.4 study protocol, recovery and independent audit fixtures
-        run: npm run test:v14-study
-        env:
-          SIGNALLAB_PYTHON: python3
-      - name: Independent channel mathematics and offline protocol tools
-        run: npm run test:channel-tools
-        env:
-          SIGNALLAB_PYTHON: python3
-      - name: Independent OFDM study archive, resource ledger and statistical analysis tests
-        run: npm run test:ofdm-study
-        env:
-          SIGNALLAB_PYTHON: python3
-      - name: BER benchmark and exact result parity
-        run: npm run benchmark:ber -- --output benchmark-results.json
-      - uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
-        with:
-          name: signallab-ber-benchmark
-          path: react-app/benchmark-results.json
-          retention-days: 7
-
-  browser:
-    name: Browser (${{ matrix.suite }})
-    needs: quality
-    runs-on: ubuntu-latest
+  cold:
+    name: Cold ${{ matrix.candidate }} / ${{ matrix.sample }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - suite: e2e
-            artifact: signallab-validation
-          - suite: cloud
-            artifact: signallab-cloud-validation
-    defaults:
-      run:
-        working-directory: react-app
+        candidate: [A, B]
+        sample: [1, 2]
+    env:
+      CANDIDATE: ${{ matrix.candidate }}
+      BASE: 673eaaed3a486664a0f12358bf49114287a22438
+      IMAGE: mcr.microsoft.com/playwright@sha256:ee15712262f017b8157421b212b12099146645f44b1bc5c0514cbbe6a229b1d0
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: 673eaaed3a486664a0f12358bf49114287a22438
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: react-app/package-lock.json
-      - run: npm ci
-      - uses: actions/download-artifact@v6
-        if: matrix.suite == 'e2e'
-        with:
-          name: signallab-test-build
-          path: react-app
-      - name: Install supported browsers on the Ubuntu runner
-        run: npx playwright install --with-deps chromium firefox webkit
-      - name: Verify browser launch, version and clean exit
+          node-version: 24.22.3
+          package-manager-cache: false
+      - name: Prepare and fingerprint the candidate
+        shell: bash
         run: |
-          mkdir -p .test-build
-          set -o pipefail
-          node --input-type=module <<'NODE' 2>&1 | tee .test-build/browser-launch.log
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/measurement" "$RUNNER_TEMP/source" "$RUNNER_TEMP/pw-home"
+          exec > >(tee "$RUNNER_TEMP/measurement/preparation.log") 2>&1
+          test "$(git rev-parse HEAD)" = "$BASE"
+          test "$(git rev-parse HEAD^{tree})" = 54e64116b7eaa44335bd567f79cf0802dde4b8a0
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/source"
+          sha256sum "$RUNNER_TEMP/source/react-app/package-lock.json"
+          cat /etc/os-release
+          uname -r
+          node --version
+          npm --version
+          if [[ "$CANDIDATE" == B ]]; then
+            if docker image inspect "$IMAGE" >/dev/null 2>&1; then
+              echo "The image is already present; this is not a cold pull." >&2
+              exit 1
+            fi
+            time docker pull "$IMAGE"
+            docker image inspect --format '{{.Id}} {{.Architecture}} {{json .RepoDigests}}' "$IMAGE"
+            sudo chown -R 1000:1000 "$RUNNER_TEMP/source" "$RUNNER_TEMP/pw-home"
+            stat -c '%n %u:%g %a' "$RUNNER_TEMP/source" "$RUNNER_TEMP/pw-home"
+          fi
+      - name: Measure install, launch and complete E2E
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/source"
+          cat > "$RUNNER_TEMP/run-measurement.sh" <<'BASH'
+          set -euo pipefail
+          phase() {
+            local label="$1"
+            shift
+            local start=$SECONDS
+            echo "phase=$label start=$(date -u +%FT%TZ)"
+            local status=0
+            "$@" || status=$?
+            echo "phase=$label seconds=$((SECONDS-start)) status=$status"
+            return "$status"
+          }
+          cd react-app
+          id
+          node --version
+          npm --version
+          test "$(node --version)" = v24.22.3
+          if [[ "$CANDIDATE" == B ]]; then
+            cat /etc/os-release
+            test "$(id -u):$(id -g)" = 1000:1000
+            test "$(id -un)" = pwuser
+            test "$HOME" = /home/pwuser
+            test "$(stat -c '%u:%g' "$HOME")" = 1000:1000
+            test "$(stat -c '%u:%g' /work)" = 1000:1000
+            test -w "$HOME" && test -w /work && test ! -w /ms-playwright
+            stat -c '%n %u:%g %a' "$HOME" /work /ms-playwright
+            awk '$5=="/work" || $5=="/home/pwuser" || $5=="/opt/pinned-node" || $5=="/"' /proc/self/mountinfo
+            grep -E '^(Uid|Gid|CapEff|NoNewPrivs):' /proc/self/status
+            dpkg-query -W -f='${Package} ${Version}\n'
+          fi
+          phase npm-ci npm ci
+          test "$(node -p 'require("@playwright/test/package.json").version')" = 1.64.1
+          phase build npm run build
+          if [[ "$CANDIDATE" == A ]]; then
+            test ! -d "$PLAYWRIGHT_BROWSERS_PATH"
+            phase apt npx --no-install playwright install-deps chromium firefox webkit
+            phase browser-download npx --no-install playwright install chromium firefox webkit
+          else
+            phase bundled-browsers ls -ld /ms-playwright/chromium-* /ms-playwright/firefox-* /ms-playwright/webkit-*
+          fi
+          phase browser-launch node --input-type=module <<'NODE'
           import { chromium, firefox, webkit } from 'playwright'
           for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
-            console.log(`Launching ${name}`)
             const browser = await engine.launch()
             try {
               const page = await browser.newPage()
               await page.goto('about:blank')
-              console.log(`${name} ${browser.version()}: page ready`)
+              console.log(name, browser.version(), 'page ready')
             } finally {
               await browser.close()
             }
-            if (browser.isConnected()) throw new Error(`${name} did not exit`)
-            console.log(`${name}: closed`)
+            if (browser.isConnected()) throw new Error(name + ' did not exit')
+            console.log(name + ': closed')
           }
           NODE
-      - name: Cross-browser end-to-end tests
-        if: matrix.suite == 'e2e'
-        run: npm run test:e2e
-      - name: Account sync browser regression with synthetic Supabase responses
-        if: matrix.suite == 'cloud'
-        run: npm run test:cloud -- --reporter=list,html
-        env:
-          PLAYWRIGHT_HTML_OPEN: never
+          phase e2e npm run test:e2e 2>&1 | tee e2e-counts.log
+          grep -Eq '^ +331 passed' e2e-counts.log
+          grep -Eq '^ +9 skipped' e2e-counts.log
+          BASH
+          if [[ "$CANDIDATE" == A ]]; then
+            (cd "$work"; export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/uncached-browsers"; bash "$RUNNER_TEMP/run-measurement.sh")
+          else
+            node_root="$(dirname "$(dirname "$(command -v node)")")"
+            docker run --rm --init --user 1000:1000 --read-only --cap-drop=ALL \
+              --security-opt=no-new-privileges --shm-size=1g --tmpfs /tmp:rw,nosuid,nodev \
+              --mount "type=bind,src=$work,dst=/work" \
+              --mount "type=bind,src=$RUNNER_TEMP/pw-home,dst=/home/pwuser" \
+              --mount "type=bind,src=$node_root,dst=/opt/pinned-node,readonly" \
+              --mount "type=bind,src=$RUNNER_TEMP/run-measurement.sh,dst=/run-measurement.sh,readonly" \
+              -e CI=true -e CANDIDATE=B -e HOME=/home/pwuser -e npm_config_cache=/home/pwuser/.npm \
+              -e PATH=/opt/pinned-node/bin:/usr/local/bin:/usr/bin:/bin -w /work "$IMAGE" bash /run-measurement.sh
+          fi 2>&1 | tee "$RUNNER_TEMP/measurement/browser.log"
       - uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
+        if: always()
         with:
-          name: ${{ matrix.artifact }}
+          name: e1-ci-s-${{ matrix.candidate }}-${{ matrix.sample }}
           path: |
-            react-app/playwright-report/
-            react-app/test-results/
-            react-app/.test-build/browser-launch.log
-          retention-days: 7
-
-  security:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: react-app
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: react-app/package-lock.json
-      - name: Audit development and production dependency trees
-        shell: bash
-        run: |
-          mkdir -p test-results/security
-          full=0
-          production=0
-          npm audit --audit-level=moderate --json --registry=https://registry.npmjs.org > test-results/security/full.json || full=$?
-          npm audit --omit=dev --audit-level=low --json --registry=https://registry.npmjs.org > test-results/security/production.json || production=$?
-          echo "npm audit exit codes — full: $full, production: $production"
-          test "$full" -eq 0 && test "$production" -eq 0
-      - uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
-        with:
-          name: signallab-dependency-audit
-          path: react-app/test-results/security/
-          retention-days: 7
-
-  edge-sync:
-    runs-on: windows-2025
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: react-app
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: react-app/package-lock.json
-      - run: npm ci
-      - name: Verify runner Microsoft Edge
-        shell: pwsh
-        run: |
-          $edge = Join-Path ${env:ProgramFiles(x86)} 'Microsoft/Edge/Application/msedge.exe'
-          if (-not (Test-Path -LiteralPath $edge -PathType Leaf)) {
-            throw 'Microsoft Edge was not found on the Windows runner'
-          }
-          (Get-Item -LiteralPath $edge).VersionInfo.ProductVersion
-      - name: Joint synchronization and versioned Worker in Edge
-        run: npm run test:ofdm-sync-edge
-      - uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
-        with:
-          name: signallab-edge-sync
-          path: |
-            react-app/test-results/sync/
-            react-app/test-results/sync-report.json
-          retention-days: 7
-
-  verify:
-    # master branch protection requires this exact check name.
-    needs: [quality, math-evidence, browser, security, edge-sync]
-    if: ${{ always() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - name: Require success from every prerequisite
-        env:
-          RESULTS: ${{ toJSON(needs) }}
-        run: jq -e 'length == 5 and all(.[]; .result == "success")' <<< "$RESULTS"
-
-  pages-build:
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
-    needs: verify
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: react-app
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: react-app/package-lock.json
-      - uses: actions/configure-pages@v5
-      - run: npm ci
-      - name: Build the static Pages edition
-        run: npm run build
-        env:
-          DEPLOY_BASE_PATH: /CC/
-          VITE_STATIC_HOST: "true"
-          VITE_EXPERIMENT_SYNC: ${{ vars.SIGNALLAB_EXPERIMENT_SYNC || 'false' }}
-          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
-          SITE_DOMAIN: tutdy66i.github.io/CC
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:pages
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: react-app/dist
-
-  pages-deploy:
-    needs: pages-build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy the validated static artifact
-        id: deployment
-        uses: actions/deploy-pages@v4
+            ${{ runner.temp }}/measurement/
+            ${{ runner.temp }}/source/react-app/test-results/
+          retention-days: 14
