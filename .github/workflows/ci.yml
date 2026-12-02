@@ -155,11 +155,6 @@ jobs:
     needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 18
-    # Keep in sync with @playwright/test. The official image includes the
-    # matching Chromium, Firefox and WebKit binaries and system libraries.
-    container:
-      image: mcr.microsoft.com/playwright:v1.64.1-noble@sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f
-      options: --ipc=host
     strategy:
       fail-fast: false
       matrix:
@@ -186,6 +181,28 @@ jobs:
         with:
           name: signallab-test-build
           path: react-app
+      - name: Install supported browsers on the Ubuntu runner
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Verify browser launch, version and clean exit
+        run: |
+          mkdir -p .test-build
+          set -o pipefail
+          node --input-type=module <<'NODE' 2>&1 | tee .test-build/browser-launch.log
+          import { chromium, firefox, webkit } from 'playwright'
+          for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
+            console.log(`Launching ${name}`)
+            const browser = await engine.launch()
+            try {
+              const page = await browser.newPage()
+              await page.goto('about:blank')
+              console.log(`${name} ${browser.version()}: page ready`)
+            } finally {
+              await browser.close()
+            }
+            if (browser.isConnected()) throw new Error(`${name} did not exit`)
+            console.log(`${name}: closed`)
+          }
+          NODE
       - name: Cross-browser end-to-end tests
         if: matrix.suite == 'e2e'
         run: npm run test:e2e
@@ -201,6 +218,7 @@ jobs:
           path: |
             react-app/playwright-report/
             react-app/test-results/
+            react-app/.test-build/browser-launch.log
           retention-days: 7
 
   security:
