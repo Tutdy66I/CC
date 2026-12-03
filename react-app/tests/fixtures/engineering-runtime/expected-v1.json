@@ -13,7 +13,7 @@
       "scripts/v15-runtime-inventory-selftest.py": "694e43677e38cda28eea2d4250eca5ab942e0c84209238fbe754daade444dbf5"
     }
   },
-  "workflowSha256": "5d30eebbb4cee42892e651e9c469f8869f7ddea58726a2a48bd3d6ac6c4c8965",
+  "workflowSha256": "868b37f6d008850fd5344f549a9a936ceb90671fcba57b04ff76ccafdebec48f",
   "sources": {
     "package-lock.json": "c934b0018781f076099d3d5a013d64ee125947cf4edb3d74b7bfaaee6e25f86b",
     "package.json": "e90f19396cc05f13a265e259fb1f1e7eb965eb81e2e8dadf4ddeec6d4b04ea0c",
