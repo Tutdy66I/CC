@@ -1,0 +1,15 @@
+test_cp_boundary_with_predecessor (__main__.ReferenceFixtures) ... ok
+test_dft_ls_rank_condition_and_fixed_channel (__main__.ReferenceFixtures) ... ok
+test_expected_and_actual_cp_and_total_eb (__main__.ReferenceFixtures) ... ok
+test_failures_keep_denominator (__main__.ReferenceFixtures) ... ok
+test_fft_parseval_fir_and_pilot_coordinates (__main__.ReferenceFixtures) ... ok
+test_legacy_transforms_and_interpolation (__main__.ReferenceFixtures) ... ok
+test_lmmse_closed_form_and_noisy_shared_frame (__main__.ReferenceFixtures) ... ok
+test_noise_moments_and_seed_replay (__main__.ReferenceFixtures) ... ok
+test_replay_one_static_rayleigh_fixture (__main__.ReferenceFixtures) ... ok
+test_training_provenance_rejects_forbidden_groups (__main__.ReferenceFixtures) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.258s
+
+OK
