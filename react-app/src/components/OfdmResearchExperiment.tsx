@@ -119,8 +119,10 @@ export default function OfdmResearchExperiment() {
       return { plan: null, budget: null, error: message(e) };
     }
   }, [form, carriers, snr, delays, pdp, gains]);
-  const persist = useCallback((value: OfdmCheckpoint) => {
+  const persist = useCallback((value: OfdmCheckpoint, yieldBeforeValidation = false) => {
     const job = serial.current.then(async () => {
+      // Keep the queued save ordered while allowing the browser to process input.
+      if (yieldBeforeValidation) await new Promise<void>((resolve) => setTimeout(resolve, 0));
       if (blocked.current)
         throw new Error("本地保存已暂停；请导出当前结果后重新加载。");
       try {
@@ -359,7 +361,7 @@ export default function OfdmResearchExperiment() {
                 `实验完成：${done.trials.length} 帧，用时 ${elapsed.toFixed(2)} 秒；正在保存。`,
               );
               try {
-                await persist(done);
+                await persist(done, true);
                 if (mounted.current) {
                   setHistory((h) =>
                     [
