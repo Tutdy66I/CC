@@ -325,3 +325,44 @@ test("maximum FFT, full-length CP, Nyquist signed bin and maximum delay retain c
   assert.equal(t.cells[0].methods["ideal-zf"].errors, 0);
   assert.ok(Math.abs(energyBudget(p).cpSampleFraction - 0.5) < 1e-15);
 });
+
+test("comb metrics preserve both scopes for zero and sub-threshold channel gains", async () => {
+  const original = small();
+  const pilotLayouts = [original.pilotLayouts[0]];
+  for (const gain of [0, 2 ** -30, 1]) {
+    const plan = {
+      ...original,
+      pilotLayouts,
+      channels: ["fixed" as const],
+      noiseEnabled: false,
+      taps: [{ delay: 0, i: gain, q: 0, power: 1 }],
+    };
+    const { cells } = await simulateOfdmCombTrial(plan, 0);
+    const [all, common] = cells;
+    assert.equal(all.scope, "all");
+    assert.equal(common.scope, "common");
+    assert.deepEqual(all.methods, common.methods);
+    assert.deepEqual(all.estimation, common.estimation);
+    const tones =
+      (plan.activeBins.length - pilotLayouts[0].length) * plan.dataSymbols;
+    for (const metric of Object.values(all.methods)) {
+      assert.equal(metric.bits, 2 * tones);
+      assert.equal(metric.errors, 0);
+      assert.equal(metric.erasedBits, gain === 0 ? 2 * tones : 0);
+      assert.equal(metric.deepFadeSymbols, gain < 1e-6 ? tones : 0);
+      assert.equal(metric.signalEnergy, 2 * tones);
+      if (gain === 0) {
+        assert.equal(metric.rawErrorEnergy, null);
+        assert.equal(metric.decisionErrorEnergy, null);
+      } else {
+        assert.ok(
+          metric.rawErrorEnergy !== null && metric.rawErrorEnergy < 1e-20,
+        );
+        assert.ok(
+          metric.decisionErrorEnergy !== null &&
+            metric.decisionErrorEnergy < 1e-20,
+        );
+      }
+    }
+  }
+});

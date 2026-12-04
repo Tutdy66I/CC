@@ -204,6 +204,7 @@ export async function simulateOfdmCombTrial(
           }),
           biasCurve = interpolateComplex(positions, truePilots, p.activeBins),
           weights = interpolationWeights(positions, p.activeBins);
+        const allOnly = [scopes[0]];
         for (let j = 0; j < bins.length; j++) {
           const k = bins[j],
             q = p.activeBins[j],
@@ -222,26 +223,32 @@ export async function simulateOfdmCombTrial(
             v.comb.push(...comb[0].estimate.slice(2 * j, 2 * j + 2));
           }
           if (pilots.has(q)) continue;
-          const targets = common.has(q) ? scopes : [scopes[0]];
+          const targets = common.has(q) ? scopes : allOnly,
+            trainingError = (ht[0] - h[0]) ** 2 + (ht[1] - h[1]) ** 2,
+            channelEnergy = h[0] ** 2 + h[1] ** 2,
+            idealDeep = Math.hypot(...h) < 1e-6,
+            trainingDeep = Math.hypot(...ht) < 1e-6;
           for (let m = 1; m < slots; m++) {
             const hc = comb[m - 1].estimate.slice(2 * j, 2 * j + 2),
               tx = [frame.grids[m][2 * k], frame.grids[m][2 * k + 1]],
-              y = [rx[m][2 * k], rx[m][2 * k + 1]];
+              y = [rx[m][2 * k], rx[m][2 * k + 1]],
+              combError = (hc[0] - h[0]) ** 2 + (hc[1] - h[1]) ** 2,
+              signalEnergy = tx[0] ** 2 + tx[1] ** 2,
+              combDeep = Math.hypot(...hc) < 1e-6;
             for (const cell of targets) {
               const e = cell.estimation;
-              e.trainingError += (ht[0] - h[0]) ** 2 + (ht[1] - h[1]) ** 2;
-              e.combError += (hc[0] - h[0]) ** 2 + (hc[1] - h[1]) ** 2;
-              e.channelEnergy += h[0] ** 2 + h[1] ** 2;
+              e.trainingError += trainingError;
+              e.combError += combError;
+              e.channelEnergy += channelEnergy;
               e.tones++;
               if (e.bias !== null) e.bias += bias;
               if (e.noise !== null) e.noise += variance;
             }
             for (const method of OFDM_COMB_METHODS) {
-              const csi = method.startsWith("ideal")
-                  ? h
-                  : method.startsWith("training")
-                    ? ht
-                    : hc,
+              const ideal = method.startsWith("ideal"),
+                trained = method.startsWith("training"),
+                csi = ideal ? h : trained ? ht : hc,
+                deep = ideal ? idealDeep : trained ? trainingDeep : combDeep,
                 eq = equalizeOfdm(
                   y,
                   csi,
@@ -259,13 +266,18 @@ export async function simulateOfdmCombTrial(
                       s + (x !== ((code >> (b - 1 - t)) & 1) ? 1 : 0),
                     0,
                   ) ?? 0,
-                err = (v: readonly number[]) =>
-                  (v[0] - tx[0]) ** 2 + (v[1] - tx[1]) ** 2;
+                rawError = eq.raw
+                  ? (eq.raw[0] - tx[0]) ** 2 + (eq.raw[1] - tx[1]) ** 2
+                  : NaN,
+                decisionError = eq.decision
+                  ? (eq.decision[0] - tx[0]) ** 2 +
+                    (eq.decision[1] - tx[1]) ** 2
+                  : NaN;
               for (const cell of targets) {
                 const metric = cell.methods[method];
                 metric.bits += b;
-                metric.signalEnergy += tx[0] ** 2 + tx[1] ** 2;
-                if (Math.hypot(...csi) < 1e-6) metric.deepFadeSymbols++;
+                metric.signalEnergy += signalEnergy;
+                if (deep) metric.deepFadeSymbols++;
                 if (!eq.decision) {
                   metric.erasedBits += b;
                   metric.rawErrorEnergy = null;
@@ -273,14 +285,16 @@ export async function simulateOfdmCombTrial(
                   continue;
                 }
                 metric.errors += errors;
-                for (const [field, value] of [
-                  ["rawErrorEnergy", eq.raw ? err(eq.raw) : NaN],
-                  ["decisionErrorEnergy", err(eq.decision)],
-                ] as const)
-                  if (metric[field] !== null) {
-                    const v = metric[field] + value;
-                    metric[field] = Number.isFinite(v) ? v : null;
-                  }
+                if (metric.rawErrorEnergy !== null) {
+                  const value = metric.rawErrorEnergy + rawError;
+                  metric.rawErrorEnergy = Number.isFinite(value) ? value : null;
+                }
+                if (metric.decisionErrorEnergy !== null) {
+                  const value = metric.decisionErrorEnergy + decisionError;
+                  metric.decisionErrorEnergy = Number.isFinite(value)
+                    ? value
+                    : null;
+                }
               }
             }
           }
