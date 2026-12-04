@@ -29,6 +29,7 @@ import {
   commitDirectory,
   usage,
 } from "../scripts/ofdm-study-common.mjs";
+import { readHistoricalFixture, stageHistoricalApp, verifyHistoricalSources } from "./ofdm-historical-source-fixture.mjs";
 const python =
   process.env.SIGNALLAB_PYTHON ||
   (process.platform === "win32" ? "python" : "python3");
@@ -554,6 +555,38 @@ test(
   },
 );
 
+
+test("historical source fixture preserves raw bytes and rejects changes", () => {
+  const fixture = readHistoricalFixture();
+  const sources = verifyHistoricalSources(fixture);
+  assert.equal(sources.filter(({ bytes }) => bytes.includes("\r\n")).length, 29);
+
+  const missing = structuredClone(fixture);
+  missing.files.pop();
+  assert.throws(() => verifyHistoricalSources(missing), /Historical source count/);
+  const extra = structuredClone(fixture);
+  extra.files.push(extra.files[0]);
+  assert.throws(() => verifyHistoricalSources(extra), /Historical source count/);
+  const corrupted = structuredClone(fixture);
+  const first = Buffer.from(corrupted.files[0].data, "base64");
+  first[0] ^= 1;
+  corrupted.files[0].data = first.toString("base64");
+  assert.throws(() => verifyHistoricalSources(corrupted), /Historical source digest/);
+  corrupted.files[0].sha256 = sha(first);
+  assert.throws(() => verifyHistoricalSources(corrupted), /Historical kernel anchor/);
+
+  const newline = structuredClone(fixture);
+  const crlf = newline.files.find((f) => Buffer.from(f.data, "base64").includes("\r\n"));
+  const converted = Buffer.from(Buffer.from(crlf.data, "base64").toString("utf8").replaceAll("\r\n", "\n"));
+  crlf.data = converted.toString("base64");
+  crlf.sha256 = sha(converted);
+  assert.throws(() => verifyHistoricalSources(newline), /Historical kernel anchor/);
+
+  const wrongManifest = { ...fixture, manifestSha256: "0".repeat(64) };
+  assert.throws(() => verifyHistoricalSources(wrongManifest), /Historical manifest anchor/);
+  assert.throws(() => readHistoricalFixture(Buffer.from("changed archive")), /Historical fixture archive digest/);
+});
+
 test(
   "native preflight interrupt/resume matches uninterrupted raw trials, deduplicates and rejects unapproved formal start",
   { skip: process.platform !== "win32", timeout: 120000 },
@@ -563,13 +596,13 @@ test(
     const interrupted = mkdtempSync(join(base, "interrupted-")),
       uninterrupted = mkdtempSync(join(base, "uninterrupted-"));
     const host = resolve(app, "scripts/ofdm-study-host.ps1");
-    const args = (action, root, more = []) => [
+    const args = (action, root, more = [], hostPath = host) => [
       "-NoProfile",
       "-NonInteractive",
       "-ExecutionPolicy",
       "Bypass",
       "-File",
-      host,
+      hostPath,
       "-Action",
       action,
       "-Directory",
@@ -577,8 +610,8 @@ test(
       ...more,
     ];
     const env = { ...process.env, SIGNALLAB_PYTHON: python };
-    const run = (action, root, more = []) =>
-      spawnSync("powershell.exe", args(action, root, more), {
+    const run = (action, root, more = [], hostPath = host) =>
+      spawnSync("powershell.exe", args(action, root, more, hostPath), {
         encoding: "utf8",
         env,
         windowsHide: true,
@@ -645,10 +678,22 @@ test(
     assert.ok(
       after.resourceLedger.chargedMs >= prefix.resourceLedger.chargedMs,
     );
+    const current = identity();
+    const { sourceFingerprint } = get(resolve(app, "../docs/signallab-v13-study-budget.json"));
+    const binding = { studyId: "a".repeat(32), locationBinding: "b".repeat(64) };
+    const engineering = makeManifest("engineering", current, binding);
+    assert.equal(engineering.identity.kernelFingerprint, current.kernelFingerprint);
+    assert.equal(engineering.formalAdmission, false);
+    if (current.kernelFingerprint !== sourceFingerprint) {
+      assert.throws(() => makeManifest("formal", current, binding), /Published numerical byte fingerprint differs/);
+    }
     const formal = mkdtempSync(join(base, "prepared-"));
-    const prepared = run("prepare", formal);
+    const historicalHost = stageHistoricalApp(temporary(t));
+    const prepared = run("prepare", formal, [], historicalHost);
     assert.equal(prepared.status, 0, prepared.stdout + prepared.stderr);
-    const denied = run("formal", formal);
+    assert.equal(get(resolve(formal, "manifest.json")).identity.kernelFingerprint, sourceFingerprint);
+    assert.equal(existsSync(resolve(formal, "groups")), false);
+    const denied = run("formal", formal, [], historicalHost);
     assert.notEqual(denied.status, 0);
     assert.equal(existsSync(resolve(formal, "groups")), false);
     const denialFile = resolve(temporary(t), "not-approved.json");
@@ -656,7 +701,7 @@ test(
     const explicitDenied = run("formal", formal, [
       "-AuthorizationPath",
       denialFile,
-    ]);
+    ], historicalHost);
     assert.notEqual(explicitDenied.status, 0);
     assert.equal(existsSync(resolve(formal, "groups")), false);
     for (const field of ["runtime", "tools"]) {
@@ -668,7 +713,7 @@ test(
       changed.locationBinding = locationHash(p);
       const hash = put(f, changed);
       writeFileSync(resolve(p, "manifest.sha256"), hash);
-      const rejected = run("prepare", p);
+      const rejected = run("prepare", p, [], historicalHost);
       assert.notEqual(rejected.status, 0);
       const session = JSON.parse(rejected.stdout.trim()).session;
       assert.match(
