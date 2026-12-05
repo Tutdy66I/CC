@@ -1,356 +1,383 @@
-name: SignalLab engineering CI
+name: SignalLab E2C-ENV-R calibration only
 
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: signallab-e2c-env-r-20261205
+  cancel-in-progress: false
+
+env:
+  BASE: 110efd01a60ca1dca681da89b6724c8d56693dc9
+  TREE: 908aa78dc3aa544cf3cf14589816e05798c84993
+  LOCK_BLOB: 6556abf106d6043550418606b400acd9d82ebaa7
+  CI: 'true'
+  PWDEBUG: '0'
+  PLAYWRIGHT_HTML_OPEN: never
+  AI_API_KEY: ''
+  AI_BASE_URL: ''
+  AI_MODEL: ''
+  DEEPSEEK_API_KEY: ''
+  VITE_SUPABASE_URL: ''
+  VITE_SUPABASE_PUBLISHABLE_KEY: ''
+  VITE_EXPERIMENT_SYNC: 'false'
 
 jobs:
-  quality:
-    runs-on: ubuntu-latest
+  calibration-build:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/signallab-e2c-env-r-20261205' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: react-app
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: 110efd01a60ca1dca681da89b6724c8d56693dc9
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: react-app/package-lock.json
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run build
-      - name: Share the production test build
-        uses: actions/upload-artifact@v5
+          node-version: '24.22.3'
+      - name: Build production test artifacts from locked source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$BASE"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$TREE"
+          test "$(git rev-parse HEAD:react-app/package-lock.json)" = "$LOCK_BLOB"
+          cd react-app
+          npm ci
+          npm run build
+          find dist .server-build -type f -print0 | sort -z | xargs -0 sha256sum > e2c-env-r-build.sha256
+      - uses: actions/upload-artifact@v5
         with:
-          name: signallab-test-build
+          name: e2c-env-r-build
           path: |
             react-app/dist/
             react-app/.server-build/
+            react-app/e2c-env-r-build.sha256
           include-hidden-files: true
           if-no-files-found: error
-          retention-days: 1
-
-  math-evidence:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      SIGNALLAB_CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-    defaults:
-      run:
-        working-directory: react-app
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: react-app/package-lock.json
-      - name: Verify archived research inventory
-        run: |
-          git fetch --no-tags --depth=1 origin 49953adbd335f63aaec7fbf1be698955ea0a2e4b
-          python3 -I -B scripts/engineering-runtime.py history
-      - run: npm ci
-      - run: npm test
-      - name: Validate and preserve round-two public evidence
-        run: |
-          python3 -I -B scripts/v15-round2-evidence-selftest.py
-          python3 -I -B scripts/engineering-runtime.py produce round-two
-      - name: Upload round-two public evidence
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v5
-        with:
-          name: round-two-public-evidence
-          path: react-app/.test-build/round2-public-evidence/
-          include-hidden-files: true
-          retention-days: 14
-      - name: Public numeric audit and fail-closed coverage checks
-        run: |
-          python3 -I -B scripts/v15-numeric-public-selftest.py
-          python3 -I -B scripts/v15-numeric-ci-selftest.py
-          python3 -I -B scripts/engineering-runtime.py produce numeric
-      - name: Preserve public numeric audit evidence
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v5
-        with:
-          name: public-numeric-audit
-          path: react-app/.test-build/numeric-public/
-          include-hidden-files: true
-          retention-days: 7
-      - name: Verify the current engineering runtime inventory
-        run: |
-          python3 -I -B scripts/engineering-runtime.py current
-          python3 -I -B scripts/engineering-runtime-selftest.py
-      - name: Preserve historical verification and engineering runtime evidence
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v5
-        with:
-          name: signallab-engineering-runtime-v1
-          path: react-app/.test-build/engineering-runtime/
-          include-hidden-files: true
-          retention-days: 14
-      - name: Test synthetic public evidence offline restore
-        run: python3 -I -B scripts/v15-public-evidence-archive-ci.py
-      - name: Preserve synthetic restore prototype results
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v5
-        with:
-          name: public-evidence-restore-prototype
-          path: react-app/.test-build/public-evidence-restore-prototype/
-          include-hidden-files: true
-          retention-days: 14
-      - name: Verify fixed synthetic archive independently
-        run: python3 -I -B scripts/v15-synthetic-independent-ci.py
-      - name: Preserve synthetic replay objects
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v5
-        with:
-          name: synthetic-independent-replay
-          path: react-app/.test-build/synthetic-independent-replay/
-          include-hidden-files: true
-          retention-days: 14
-      - name: Independent OFDM DFT, FIR, Toeplitz and scalar receiver references
-        run: npm run test:ofdm-reference
-        env:
-          SIGNALLAB_PYTHON: python3
-      - name: Independent comb pilot interpolation and frame energy references
-        run: npm run test:ofdm-comb-reference
-        env:
-          SIGNALLAB_PYTHON: python3
-      - name: Independent OFDM synchronization P1 vectors
-        run: npm run test:ofdm-sync-reference
-        env:
-          SIGNALLAB_PYTHON: python3
-      - name: v1.4 study protocol, recovery and independent audit fixtures
-        run: npm run test:v14-study
-        env:
-          SIGNALLAB_PYTHON: python3
-      - name: Independent channel mathematics and offline protocol tools
-        run: npm run test:channel-tools
-        env:
-          SIGNALLAB_PYTHON: python3
-      - name: Independent OFDM study archive, resource ledger and statistical analysis tests
-        run: npm run test:ofdm-study
-        env:
-          SIGNALLAB_PYTHON: python3
-      - name: BER benchmark and exact result parity
-        run: npm run benchmark:ber -- --output benchmark-results.json
-      - uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
-        with:
-          name: signallab-ber-benchmark
-          path: react-app/benchmark-results.json
           retention-days: 7
 
-  browser:
-    name: Browser (${{ matrix.suite }})
-    needs: quality
+  browser-calibration:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/signallab-e2c-env-r-20261205' && github.run_attempt == 1
+    needs: calibration-build
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     strategy:
-      fail-fast: false
+      fail-fast: true
+      max-parallel: 1
       matrix:
-        include:
-          - suite: e2e
-            artifact: signallab-validation
-          - suite: cloud
-            artifact: signallab-cloud-validation
-    defaults:
-      run:
-        working-directory: react-app
+        group: [A, B]
+    env:
+      GROUP: ${{ matrix.group }}
     steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: react-app/package-lock.json
-      - run: npm ci
-      - uses: actions/download-artifact@v6
-        if: matrix.suite == 'e2e'
-        with:
-          name: signallab-test-build
-          path: react-app
-      - name: Install supported browsers on the Ubuntu runner
-        run: npx playwright install --with-deps chromium firefox webkit
-      - name: Verify browser launch, version and clean exit
-        run: |
-          mkdir -p .test-build
-          set -o pipefail
-          node --input-type=module <<'NODE' 2>&1 | tee .test-build/browser-launch.log
-          import { chromium, firefox, webkit } from 'playwright'
-          for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
-            console.log(`Launching ${name}`)
-            const browser = await engine.launch()
-            try {
-              const page = await browser.newPage()
-              await page.goto('about:blank')
-              console.log(`${name} ${browser.version()}: page ready`)
-            } finally {
-              await browser.close()
-            }
-            if (browser.isConnected()) throw new Error(`${name} did not exit`)
-            console.log(`${name}: closed`)
-          }
-          NODE
-      - name: Cross-browser end-to-end tests
-        if: matrix.suite == 'e2e'
-        run: npm run test:e2e
-      - name: Account sync browser regression with synthetic Supabase responses
-        if: matrix.suite == 'cloud'
-        run: npm run test:cloud -- --reporter=list,html
-        env:
-          PLAYWRIGHT_HTML_OPEN: never
-      - uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
-        with:
-          name: ${{ matrix.artifact }}
-          path: |
-            react-app/playwright-report/
-            react-app/test-results/
-            react-app/.test-build/browser-launch.log
-          retention-days: 7
-
-  security:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: react-app
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: react-app/package-lock.json
-      - name: Audit development and production dependency trees
+      - name: Start evidence ledger and enforce runner budget
         shell: bash
         run: |
-          mkdir -p test-results/security
-          full=0
-          production=0
-          npm audit --audit-level=moderate --json --registry=https://registry.npmjs.org > test-results/security/full.json || full=$?
-          npm audit --omit=dev --audit-level=low --json --registry=https://registry.npmjs.org > test-results/security/production.json || production=$?
-          echo "npm audit exit codes — full: $full, production: $production"
-          test "$full" -eq 0 && test "$production" -eq 0
-      - uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
-        with:
-          name: signallab-dependency-audit
-          path: react-app/test-results/security/
-          retention-days: 7
-
-  edge-sync:
-    runs-on: windows-2025
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: react-app
-    steps:
+          mkdir -p "$RUNNER_TEMP/e2c-env-r"
+          echo "DIAG_DIR=$RUNNER_TEMP/e2c-env-r" >> "$GITHUB_ENV"
+          echo "DIAG_DEADLINE=$(( $(date +%s) + 1000 ))" >> "$GITHUB_ENV"
+          printf 'group=%s\nstate=started\n' "$GROUP" > "$RUNNER_TEMP/e2c-env-r/status.txt"
       - uses: actions/checkout@v6
         with:
+          ref: 110efd01a60ca1dca681da89b6724c8d56693dc9
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: react-app/package-lock.json
-      - run: npm ci
-      - name: Verify runner Microsoft Edge
-        shell: pwsh
+          node-version: '24.22.3'
+      - name: Capture operating system and resource fingerprint
+        shell: bash
         run: |
-          $edge = Join-Path ${env:ProgramFiles(x86)} 'Microsoft/Edge/Application/msedge.exe'
-          if (-not (Test-Path -LiteralPath $edge -PathType Leaf)) {
-            throw 'Microsoft Edge was not found on the Windows runner'
-          }
-          (Get-Item -LiteralPath $edge).VersionInfo.ProductVersion
-      - name: Joint synchronization and versioned Worker in Edge
-        run: npm run test:ofdm-sync-edge
-      - uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
-        with:
-          name: signallab-edge-sync
-          path: |
-            react-app/test-results/sync/
-            react-app/test-results/sync-report.json
-          retention-days: 7
-
-  verify:
-    # master branch protection requires this exact check name.
-    needs: [quality, math-evidence, browser, security, edge-sync]
-    if: ${{ always() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - name: Require success from every prerequisite
-        env:
-          RESULTS: ${{ toJSON(needs) }}
-        run: jq -e 'length == 5 and all(.[]; .result == "success")' <<< "$RESULTS"
-
-  pages-build:
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
-    needs: verify
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults:
-      run:
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$BASE"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$TREE"
+          test "$(git rev-parse HEAD:react-app/package-lock.json)" = "$LOCK_BLOB"
+          . /etc/os-release
+          test "$ID/$VERSION_ID/$(uname -m)" = ubuntu/24.04/x86_64
+          {
+            date -u; git rev-parse HEAD 'HEAD^{tree}'
+            printf 'ImageOS=%s\nImageVersion=%s\nRUNNER_ARCH=%s\n' "${ImageOS:-unavailable}" "${ImageVersion:-unavailable}" "$RUNNER_ARCH"
+            cat /etc/os-release; uname -srmo; lscpu; nproc
+            grep -E 'Cpus_allowed_list|Mems_allowed_list' /proc/self/status
+            for key in cpu.max cpu.stat cpuset.cpus.effective memory.max memory.current memory.swap.max; do
+              if test -r "/sys/fs/cgroup/$key"; then printf '%s: ' "$key"; cat "/sys/fs/cgroup/$key"; fi
+            done
+            free -h; df -h "$GITHUB_WORKSPACE" /dev/shm; id; node -v; npm -v
+            sha256sum react-app/package-lock.json react-app/playwright.config.ts react-app/e2e/ofdm-comb-performance.spec.ts
+          } > "$DIAG_DIR/environment.txt"
+          cat "$DIAG_DIR/environment.txt"
+      - name: Install locked dependencies
         working-directory: react-app
-    steps:
-      - uses: actions/checkout@v6
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci
+          npm ls --all --json > "$DIAG_DIR/dependencies.json"
+      - uses: actions/download-artifact@v6
         with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
+          name: e2c-env-r-build
+          path: react-app
+      - name: Verify build and install original browsers
+        working-directory: react-app
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c e2c-env-r-build.sha256 > "$DIAG_DIR/build-check.txt"
+          cp e2c-env-r-build.sha256 "$DIAG_DIR/"
+          test "$(node -p "require('playwright/package.json').version")" = 1.64.1
+          timeout --kill-after=10s "$((DIAG_DEADLINE-$(date +%s)))" npx playwright install --with-deps chromium firefox webkit 2>&1 | tee "$DIAG_DIR/browser-install.log"
+      - name: Verify headless browser launch, version and exit
+        working-directory: react-app
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE' 2>&1 | tee "$DIAG_DIR/browser-launch.log"
+          import { chromium, firefox, webkit } from 'playwright';
+          import { readFileSync } from 'node:fs';
+          const metadata = JSON.parse(readFileSync('node_modules/playwright-core/browsers.json','utf8'));
+          console.log(JSON.stringify(metadata.browsers.filter(x => x.name.startsWith('chromium'))));
+          for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
+            console.log(name, engine.executablePath());
+            const browser = await engine.launch({headless:true});
+            try {
+              await (await browser.newPage()).goto('about:blank');
+              const version = browser.version();
+              console.log(name, version, 'page ready');
+              if (name === 'chromium' && (version !== '156.0.8078.4' || !engine.executablePath().includes('chromium-1248'))) throw Error('Chromium fingerprint mismatch');
+            } finally { await browser.close(); }
+            if (browser.isConnected()) throw Error('Browser did not exit');
+          }
+          NODE
+      - name: Verify test inventory and run fixed calibration slots
+        working-directory: react-app
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > $DIAG_DIR/probe.cjs <<'E2C_EOF'
+          'use strict';
+          const fs = require('node:fs');
+          const pw = require(process.env.DIAG_PW);
+          const launch = pw.chromium.launch.bind(pw.chromium);
+          pw.chromium.launch = async function (...args) {
+            const browser = await launch(...args);
+            const newContext = browser.newContext.bind(browser);
+            browser.newContext = async function (...contextArgs) {
+              const ctx = await newContext(...contextArgs);
+              const newPage = ctx.newPage.bind(ctx);
+              ctx.newPage = async function (...pageArgs) {
+                const page = await newPage(...pageArgs);
+                const init = page.addInitScript.bind(page);
+                const evaluate = page.evaluate.bind(page);
+                let cdp, active = false;
+                const trace = [];
+                page.addInitScript = async function (fn, ...rest) {
+                  if (typeof fn !== 'function' || !fn.toString().includes('ofdmHandlerDurations')) return init(fn, ...rest);
+                  const original = fn.toString();
+                  const match = /durations\.push\(performance\.now\(\)\s*-\s*t\);?/g;
+                  if ([...original.matchAll(match)].length !== 1) throw Error('Unrecognized OFDM timing hook');
+                  const source = original.replace(match, `const sampled = performance.now() - t;
+                    durations.push(sampled);
+                    const probeAt = performance.now(), data = event.data;
+                    const rows = window.__ofdmDiagRows ||= [];
+                    if (!rows.length) performance.mark('signallab-e2c2b-ir-first');
+                    const count = data?.type === 'batch' ? data.trials?.length : data?.type === 'done' ? data.record?.trials?.length : 0;
+                    const bytes = new TextEncoder().encode(JSON.stringify(data)).byteLength;
+                    rows.push({ type: data.type, frames: count, completed: data.completed ?? null, bytes, elapsed: sampled,
+                      start: t, probeMs: performance.now() - probeAt });`);
+                  cdp = await ctx.newCDPSession(page);
+                  cdp.on('Tracing.dataCollected', packet => {
+                    trace.push(...packet.value.filter(event => /gc|thread_name|signallab-e2c2b-ir/i.test(event.name)));
+                  });
+                  await cdp.send('Tracing.start', { categories: 'devtools.timeline,v8,blink.user_timing', transferMode: 'ReportEvents' });
+                  active = true;
+                  return init('(' + source + ')()');
+                };
+                page.evaluate = async function (fn, ...rest) {
+                  const result = await evaluate(fn, ...rest);
+                  if (active && typeof fn === 'function' && fn.toString().includes('ofdmHandlerDurations')) {
+                    active = false;
+                    const data = await evaluate(() => {
+                      performance.mark('signallab-e2c2b-ir-end');
+                      return { rows: window.__ofdmDiagRows, timeOrigin: performance.timeOrigin };
+                    });
+                    let timeout;
+                    const ended = new Promise((resolve, reject) => {
+                      cdp.once('Tracing.tracingComplete', resolve);
+                      timeout = setTimeout(() => reject(Error('CDP trace did not end')), 8000);
+                    });
+                    try {
+                      await cdp.send('Tracing.end');
+                      await ended;
+                    } finally { clearTimeout(timeout); }
+                    if (!data.rows?.length || data.rows.length !== result.length ||
+                        data.rows.some((row, i) => row.elapsed !== result[i])) throw Error('Diagnostic and original timers disagree');
+                    fs.writeFileSync(process.env.DIAG_RECORD, JSON.stringify({ ...data, trace }), { flag: 'wx' });
+                  }
+                  return result;
+                };
+                return page;
+              };
+              return ctx;
+            };
+            return browser;
+          };
+          E2C_EOF
+          cat > $DIAG_DIR/expected-prefix.txt <<'E2C_EOF'
+          [chromium] › carrier-compensation.spec.ts:10:1 › cancelled real paired Worker cannot finish a new-seed run through late messages
+          [chromium] › carrier-compensation.spec.ts:70:1 › malformed Worker messages fail without records and allow real retry
+          [chromium] › carrier-compensation.spec.ts:111:1 › concurrent local history is preserved while new paired results remain exportable
+          [chromium] › carrier-compensation.spec.ts:144:1 › real paired Worker exports all modulations and preserves legacy history across reload
+          [chromium] › carrier-compensation.spec.ts:222:1 › noiseless frequency compensation recovers all modulations and validates inputs
+          [chromium] › carrier-compensation.spec.ts:259:1 › unknown history and storage quota errors preserve raw data and leave results exportable
+          [chromium] › carrier-estimation.spec.ts:5:1 › real pilot Worker exports paired measurements, reloads history and supports all modulations
+          [chromium] › carrier-estimation.spec.ts:53:1 › range warnings and corrupted history preserve legacy and original storage
+          [chromium] › carrier-estimation.spec.ts:91:1 › invalid inputs do not create records and malformed Worker messages fail safely
+          [chromium] › carrier-estimation.spec.ts:125:1 › cancelled Worker cannot publish late results; next run remains valid
+          [chromium] › carrier-estimation.spec.ts:172:1 › concurrent history changes and storage failure preserve exportable memory results
+          [chromium] › carrier-offset.spec.ts:8:1 › malformed Worker output fails visibly and allows a clean retry
+          [chromium] › carrier-offset.spec.ts:48:1 › concurrent history changes and storage failures preserve results for export
+          [chromium] › carrier-offset.spec.ts:96:1 › confirmed real Worker snapshots reproduce all modulations, persist and export without cloud writes
+          [chromium] › carrier-offset.spec.ts:152:1 › frequency scan handles noiseless phase drift and invalid parameters
+          [chromium] › carrier-offset.spec.ts:176:1 › corrupt and future history is visible and never overwritten by new runs
+          [chromium] › carrier-offset.spec.ts:201:1 › cancelled Worker messages cannot finish a replacement run, and Worker errors recover
+          [chromium] › carrier-research.spec.ts:6:1 › real research Worker separates stages, exports all trials and restores complete local history
+          [chromium] › carrier-research.spec.ts:46:1 › cancelled research saves a partial checkpoint and resumes after reload without fabricated intervals
+          [chromium] › carrier-research.spec.ts:103:1 › research budget validation and malformed Worker output never create a completed history
+          [chromium] › carrier-research.spec.ts:144:1 › corrupt research storage preserves original data and exportable memory results
+          [chromium] › carrier-research.spec.ts:166:1 › concurrent history and quota errors retain research results for export
+          [chromium] › channel-performance.spec.ts:39:1 › real channel defaults meet completion, synchronous handler and cancellation budgets
+          [chromium] › channel-research.spec.ts:6:1 › channel navigation keeps its heading below the sticky chapter controls
+          [chromium] › channel-research.spec.ts:24:1 › chapter navigation accounts for wrapped controls on narrow screens
+          [chromium] › channel-research.spec.ts:47:1 › late channel-module loading cannot move an existing experiment during a click
+          [chromium] › channel-research.spec.ts:94:1 › channel research runs a real Worker, exports its protocol and reloads local history
+          [chromium] › channel-research.spec.ts:151:1 › a failed IndexedDB write retains complete channel results for JSON export
+          [chromium] › channel-research.spec.ts:180:1 › channel research rejects invalid parameters and Worker completion without a prefix
+          [chromium] › channel-research.spec.ts:222:1 › channel cancellation persists only the validated prefix and resumes after reload
+          [chromium] › guided-experiment.spec.ts:4:1 › cancelled AI and simulation cannot create results, and both can be retried
+          [chromium] › guided-experiment.spec.ts:51:1 › all templates keep independent history and failed AI analysis preserves real results
+          [chromium] › guided-experiment.spec.ts:82:1 › guided flow requires confirmation, runs real Worker, persists snapshots and binds AI analysis
+          [chromium] › guided-experiment.spec.ts:147:1 › invalid AI plan cannot change parameters or execute; cancellation and worker failure recover
+          [chromium] › modulation.spec.ts:10:1 › 16QAM validates groups, shows all ideal points, restores noiseless bits and zero EVM
+          [chromium] › modulation.spec.ts:38:1 › 16QAM reports retain current samples, energy model, chart and EVM
+          [chromium] › modulation.spec.ts:55:1 › comparison Worker completes all 30 points with seed wrap, exact QAM counts and export
+          [chromium] › modulation.spec.ts:116:1 › comparison cancellation ignores stale Worker dispatch and re-enables parameters
+          [chromium] › modulation.spec.ts:141:1 › 16QAM tutor sends the new context and EVM metrics
+          [chromium] › ofdm-comb-performance.spec.ts:3:1 › measure default OFDM latency, synchronous message handlers and Worker managed heap
+          E2C_EOF
+          cat > $DIAG_DIR/expected-skips.txt <<'E2C_EOF'
+          [firefox] › e2e/channel-performance.spec.ts:39:1 › real channel defaults meet completion, synchronous handler and cancellation budgets
+          [firefox] › e2e/ofdm-comb-performance.spec.ts:3:1 › measure default OFDM latency, synchronous message handlers and Worker managed heap
+          [firefox] › e2e/ofdm-performance.spec.ts:3:1 › measure default OFDM latency, synchronous message handlers and Worker managed heap
+          [mobile-chromium] › e2e/channel-performance.spec.ts:39:1 › real channel defaults meet completion, synchronous handler and cancellation budgets
+          [mobile-chromium] › e2e/ofdm-comb-performance.spec.ts:3:1 › measure default OFDM latency, synchronous message handlers and Worker managed heap
+          [mobile-chromium] › e2e/ofdm-performance.spec.ts:3:1 › measure default OFDM latency, synchronous message handlers and Worker managed heap
+          [webkit] › e2e/channel-performance.spec.ts:39:1 › real channel defaults meet completion, synchronous handler and cancellation budgets
+          [webkit] › e2e/ofdm-comb-performance.spec.ts:3:1 › measure default OFDM latency, synchronous message handlers and Worker managed heap
+          [webkit] › e2e/ofdm-performance.spec.ts:3:1 › measure default OFDM latency, synchronous message handlers and Worker managed heap
+          E2C_EOF
+          mkdir -p "$DIAG_DIR/slots"
+          if [[ "$GROUP" == A ]]; then slots=(full-plain isolated-plain prefix-probe isolated-probe)
+          else slots=(isolated-probe prefix-probe isolated-plain full-plain); fi
+          printf '%s\tqueued\n' "${slots[@]}" > "$DIAG_DIR/slots-planned.tsv"
+          node node_modules/playwright/cli.js test --list --reporter=list > "$DIAG_DIR/inventory.log"
+          sed -n '/^  \[chromium\]/s/^  //p' "$DIAG_DIR/inventory.log" | sed -n '1,40p' > "$DIAG_DIR/actual-prefix.txt"
+          diff -u "$DIAG_DIR/expected-prefix.txt" "$DIAG_DIR/actual-prefix.txt"
+          test "$(grep -c '^  \[' "$DIAG_DIR/inventory.log")" -eq 340
+          tail -n 1 "$DIAG_DIR/actual-prefix.txt" > "$DIAG_DIR/isolated.txt"
+          for context in actual-prefix isolated; do
+            node node_modules/playwright/cli.js test --list --project=chromium --reporter=list --test-list "$DIAG_DIR/$context.txt" > "$DIAG_DIR/$context-filter.log"
+            sed -n '/^  \[chromium\]/s/^  //p' "$DIAG_DIR/$context-filter.log" > "$DIAG_DIR/$context-selected.txt"
+            diff -u "$DIAG_DIR/$context.txt" "$DIAG_DIR/$context-selected.txt"
+          done
+          cat /proc/stat > "$DIAG_DIR/idle-before.txt"
+          sleep 60
+          cat /proc/stat > "$DIAG_DIR/idle-after.txt"
+          awk '/^cpu / { t=0; for(i=2;i<=9;i++)t+=$i; if(NR==1){a=t;b=$5+$6;c=$9}else{print "active",1-($5+$6-b)/(t-a),"steal",($9-c)/(t-a); if(t<=a || 1-($5+$6-b)/(t-a)>0.40 || ($9-c)/(t-a)>0.05)exit 1} }' "$DIAG_DIR/idle-before.txt" "$DIAG_DIR/idle-after.txt" | tee "$DIAG_DIR/idle-verdict.txt"
+          cat > "$DIAG_DIR/summarize.cjs" <<'NODE'
+          const fs=require('node:fs');
+          const assert=require('node:assert/strict');
+          const [,,slot,kind]=process.argv;
+          const read=name=>JSON.parse(fs.readFileSync(slot+'/'+name,'utf8'));
+          const m=read('result.json');
+          assert(m.synchronousMessageHandlerP95Ms<50 && m.elapsedMs<5000 && m.heapSamples>0);
+          if(!kind.endsWith('-probe')) process.exit(0);
+          const {rows}=read('messages.json');
+          const batches=rows.filter(x=>x.type==='batch'), done=rows.filter(x=>x.type==='done');
+          assert.equal(done.length,1);
+          assert.equal(batches.reduce((sum,x)=>sum+x.frames,0),100);
+          assert.equal(done[0].frames,100);
+          assert.equal(batches.at(-1).completed,100);
+          const sorted=rows.toSorted((a,b)=>a.elapsed-b.elapsed);
+          const rank=Math.ceil(.95*sorted.length), ordered=batches.map(x=>x.elapsed).sort((a,b)=>a-b);
+          const summary={messages:rows.length,rank,p95Type:sorted[rank-1].type,p95:sorted[rank-1].elapsed,
+            doneRank:sorted.indexOf(done[0])+1,doneMs:done[0].elapsed,batches:batches.length,
+            batchMax:ordered.at(-1),batchP95:ordered[Math.ceil(.95*ordered.length)-1],
+            batchTotal:ordered.reduce((a,b)=>a+b,0),frames:batches.map(x=>x.frames),
+            probeMs:rows.map(x=>x.probeMs)};
+          fs.writeFileSync(slot+'/message-summary.json',JSON.stringify(summary,null,2)+'\n');
+          console.log(JSON.stringify(summary));
+          assert.equal(summary.p95,m.synchronousMessageHandlerP95Ms);
+          assert(summary.doneMs<50, 'done synchronous slot exceeds the strict gate');
+          NODE
+          for slot in "${slots[@]}"; do
+            remain=$((DIAG_DEADLINE-$(date +%s)))
+            if (( remain < 30 )); then printf '%s\tbudget-unstarted\n' "$slot" >> "$DIAG_DIR/slots-events.tsv"; exit 1; fi
+            dest="$DIAG_DIR/slots/$slot"; mkdir -p "$dest"
+            printf '%s\tstarted\t%s\n' "$slot" "$(date -u +%FT%TZ)" >> "$DIAG_DIR/slots-events.tsv"
+            args=(test)
+            if [[ "$slot" == isolated-* ]]; then args+=(--project=chromium --test-list "$DIAG_DIR/isolated.txt"); fi
+            if [[ "$slot" == prefix-* ]]; then args+=(--project=chromium --test-list "$DIAG_DIR/actual-prefix.txt"); fi
+            if [[ "$slot" == *-probe ]]; then
+              export NODE_OPTIONS="--require=$DIAG_DIR/probe.cjs"
+              export DIAG_PW="$PWD/node_modules/playwright-core" DIAG_RECORD="$dest/messages.json"
+            else unset NODE_OPTIONS DIAG_PW DIAG_RECORD; fi
+            rm -f ../output/signallab-v13-validation/comb-browser-performance.json
+            (
+              while true; do
+                printf '\n%s\n' "$(date -u +%FT%TZ)"
+                head -n 1 /proc/stat
+                grep -E '^(MemAvailable|SwapFree):' /proc/meminfo
+                cat /proc/loadavg
+                for file in /proc/pressure/io /sys/fs/cgroup/cpu.stat; do [[ ! -r "$file" ]] || cat "$file"; done
+                sleep 1
+              done
+            ) > "$dest/load.log" &
+            sampler=$!
+            set +e
+            PLAYWRIGHT_HTML_OUTPUT_DIR="$dest/playwright-report" timeout --kill-after=10s "$remain" node node_modules/playwright/cli.js "${args[@]}" --output "$dest/test-results" 2>&1 | tee "$dest/full.log"
+            rc=${PIPESTATUS[0]}
+            set -e
+            kill "$sampler" 2>/dev/null || true
+            wait "$sampler" 2>/dev/null || true
+            unset NODE_OPTIONS DIAG_PW DIAG_RECORD
+            if [[ -f ../output/signallab-v13-validation/comb-browser-performance.json ]]; then
+              cp ../output/signallab-v13-validation/comb-browser-performance.json "$dest/result.json"
+            fi
+            printf '%s\tplaywright-exit-%d\n' "$slot" "$rc" >> "$DIAG_DIR/slots-events.tsv"
+            if [[ "$rc" == 0 ]]; then
+              if [[ "$slot" == full-plain ]]; then
+                grep -Eq '^[[:space:]]+331 passed' "$dest/full.log"
+                grep -Eq '^[[:space:]]+9 skipped' "$dest/full.log"
+                sed -nE 's/^[[:space:]]*-[[:space:]]+[0-9]+[[:space:]]+(\[.+)$/\1/p' "$dest/full.log" | sort > "$dest/skips.txt"
+                sed '/^$/d' "$DIAG_DIR/expected-skips.txt" | sort > "$dest/expected-skips.txt"
+                diff -u "$dest/expected-skips.txt" "$dest/skips.txt"
+              fi
+              node "$DIAG_DIR/summarize.cjs" "$dest" "$slot"
+              printf '%s\tpassed\n' "$slot" >> "$DIAG_DIR/slots-events.tsv"
+            else
+              if [[ -f "$dest/result.json" && -f "$dest/messages.json" ]]; then
+                node "$DIAG_DIR/summarize.cjs" "$dest" "$slot" || true
+              fi
+              exit "$rc"
+            fi
+          done
+      - name: Retain calibration evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v5
         with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: react-app/package-lock.json
-      - uses: actions/configure-pages@v5
-      - run: npm ci
-      - name: Build the static Pages edition
-        run: npm run build
-        env:
-          DEPLOY_BASE_PATH: /CC/
-          VITE_STATIC_HOST: "true"
-          VITE_EXPERIMENT_SYNC: ${{ vars.SIGNALLAB_EXPERIMENT_SYNC || 'false' }}
-          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
-          SITE_DOMAIN: tutdy66i.github.io/CC
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:pages
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: react-app/dist
-
-  pages-deploy:
-    needs: pages-build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy the validated static artifact
-        id: deployment
-        uses: actions/deploy-pages@v4
+          name: e2c-env-r-browser-${{ matrix.group }}
+          path: ${{ runner.temp }}/e2c-env-r
+          if-no-files-found: error
+          retention-days: 7
