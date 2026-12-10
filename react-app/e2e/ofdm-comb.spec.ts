@@ -60,6 +60,7 @@ test("comb rejects a batch with a foreign protocol identity", async ({
     .getByRole("button", { name: "冻结 OFDM 协议并运行", exact: true })
     .click();
   await expect(r.getByRole("alert")).toContainText("协议身份不匹配");
+  await expect(r.getByText("解读所选结果", { exact: true })).toHaveCount(0);
   await expect(
     r.getByRole("table", { name: "梳状导频 BER 与完整帧区间" }),
   ).not.toBeAttached();
@@ -581,6 +582,7 @@ test("OFDM cancellation saves a contiguous prefix and resumes the frozen plan", 
   await expect(r.getByRole("status")).toContainText(/计算中.*帧/);
   await r.getByRole("button", { name: "取消 OFDM 计算", exact: true }).click();
   await expect(r.getByRole("status")).toContainText("已取消");
+  await expect(r.getByText("解读所选结果", { exact: true })).toHaveCount(0);
   await page.reload();
   await expect(r.getByRole("status")).toContainText("检查点");
   await r.getByLabel("导频数量列表").fill("6,12");

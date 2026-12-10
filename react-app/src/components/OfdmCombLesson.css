@@ -1,0 +1,44 @@
+.ofdm-lesson {
+  border: 1px solid var(--border-color, #667085);
+  border-inline-start: 3px solid #2196a0;
+  border-radius: 8px;
+  margin-block: 0.85rem;
+  min-width: 0;
+}
+
+.ofdm-lesson > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.6rem 0.85rem;
+}
+
+.ofdm-lesson summary:focus-visible,
+.ofdm-lesson button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.ofdm-lesson-body {
+  padding: 0 0.85rem 0.8rem;
+  max-width: 74ch;
+  overflow-wrap: anywhere;
+}
+
+.ofdm-lesson-body h3,
+.ofdm-lesson-body h4 {
+  margin-block: 0.65rem 0.25rem;
+}
+
+.ofdm-lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ofdm-lesson-terms dt {
+  font-weight: 600;
+}
+
+.ofdm-lesson-terms dd {
+  margin: 0.2rem 0 0.8rem;
+}
