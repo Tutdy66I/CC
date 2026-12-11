@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   defaultOfdmCombPlan,
   countPilots,
@@ -38,6 +46,7 @@ import type {
 import { OfdmCombLesson } from "./OfdmCombLesson";
 import OfdmCombResearchCharts from "./OfdmCombResearchCharts";
 import "./OfdmResearchExperiment.css";
+const OfdmConceptExplorer = lazy(() => import("./OfdmConceptExplorer"));
 interface Active {
   worker: Worker;
   runId: string;
@@ -84,6 +93,7 @@ export default function OfdmCombResearchExperiment() {
     [checkpoint, setCheckpoint] = useState<OfdmCombCheckpoint | null>(null),
     [history, setHistory] = useState<OfdmCombRecord[]>([]);
   const [showOriginal, setShowOriginal] = useState(false);
+  const [conceptsOpen, setConceptsOpen] = useState(false);
   const active = useRef<Active | null>(null),
     pending = useRef<{ worker: Worker; controller: AbortController } | null>(
       null,
@@ -517,6 +527,17 @@ export default function OfdmCombResearchExperiment() {
           setGains("1:0,0.2:0.1,0.1:-0.05,0.05:0");
         }}
       />
+      <details
+        className="ofdm-lesson"
+        onToggle={(event) => setConceptsOpen(event.currentTarget.open)}
+      >
+        <summary>交互可视化</summary>
+        {conceptsOpen && (
+          <Suspense fallback={<p role="status">正在加载教学图…</p>}>
+            <OfdmConceptExplorer />
+          </Suspense>
+        )}
+      </details>
       <fieldset disabled={disabled}>
         <legend>冻结实验方案</legend>
         <div className="ofdm-controls">

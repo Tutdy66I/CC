@@ -1,0 +1,238 @@
+.ofdm-demo {
+  --demo-reference: #277eaa;
+  --demo-pilot: #a85813;
+  --demo-interpolation: #8062b4;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0 0.85rem 0.9rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ofdm-demo p,
+.ofdm-demo h3 {
+  margin: 0.6rem 0;
+}
+
+.ofdm-demo .ofdm-demo-topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin: 0.25rem 0;
+  padding: 0.25rem 0.65rem 0.55rem;
+  border-color: var(--border-color, #667085);
+}
+
+.ofdm-demo-topics legend {
+  padding-inline: 0.25rem;
+}
+
+.ofdm-demo-topics label,
+.ofdm-demo-controls .ofdm-demo-check {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+}
+
+.ofdm-demo input {
+  accent-color: #2196a0;
+}
+
+.ofdm-demo :is(input, select):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.ofdm-demo-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.6rem 1rem;
+}
+
+.ofdm-demo-controls label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.ofdm-demo-controls select {
+  color: inherit;
+  background: var(--bg, Canvas);
+  border: 1px solid var(--border-color, #667085);
+  border-radius: 5px;
+  padding: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.ofdm-demo-controls input[type="range"] {
+  min-height: 2rem;
+}
+
+.ofdm-demo figure {
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  border: 1px solid var(--border-color, #667085);
+  border-radius: 7px;
+  margin: 0.75rem 0;
+  min-width: 0;
+  padding: 0.6rem;
+}
+
+.ofdm-demo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.ofdm-demo figcaption span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ofdm-demo figcaption span::before {
+  content: "";
+  inline-size: 0.85rem;
+  border-top: 2px solid var(--demo-reference);
+}
+
+.ofdm-demo figcaption .demo-interpolated::before {
+  border-top: 2px dashed var(--demo-interpolation);
+}
+
+.ofdm-demo figcaption .demo-pilot::before,
+.ofdm-demo figcaption .demo-selected::before {
+  box-sizing: border-box;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border: 1px solid var(--demo-pilot);
+  border-radius: 50%;
+  background: var(--demo-pilot);
+}
+
+.ofdm-demo figcaption .demo-selected::before {
+  background: transparent;
+  border-color: currentColor;
+}
+
+.ofdm-demo-pilot-plots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.35rem;
+}
+
+.ofdm-demo svg {
+  display: block;
+  width: 100%;
+  max-height: 215px;
+}
+
+.ofdm-demo svg text {
+  fill: currentColor;
+  font-size: 13px;
+}
+
+.ofdm-demo svg :is(polyline, line) {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.ofdm-demo svg .demo-reference {
+  stroke: var(--demo-reference);
+  stroke-width: 2;
+  fill: var(--demo-reference);
+}
+
+.ofdm-demo svg polyline.demo-reference {
+  fill: none;
+}
+
+.ofdm-demo svg .demo-interpolated {
+  stroke: var(--demo-interpolation);
+  stroke-dasharray: 5 3;
+  stroke-width: 2;
+}
+
+.ofdm-demo svg .demo-pilot {
+  fill: var(--demo-pilot);
+  stroke: var(--demo-pilot);
+  stroke-width: 2;
+}
+
+.ofdm-demo svg .demo-mmse {
+  fill: var(--demo-interpolation);
+  stroke: var(--bg, Canvas);
+}
+
+.ofdm-demo svg .demo-selected {
+  fill: var(--bg, Canvas);
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.ofdm-demo svg .demo-off {
+  fill: var(--bg, Canvas);
+  stroke: currentColor;
+  opacity: 0.5;
+}
+
+.ofdm-demo .demo-grid,
+.ofdm-demo .demo-dc,
+.ofdm-demo .demo-target {
+  stroke: currentColor;
+  opacity: 0.35;
+}
+
+.ofdm-demo .demo-dc {
+  stroke-dasharray: 3 3;
+}
+
+.ofdm-demo .demo-target {
+  stroke: var(--demo-reference);
+  opacity: 0.8;
+}
+
+.ofdm-demo .demo-shade {
+  fill: var(--demo-reference);
+  opacity: 0.17;
+}
+
+.ofdm-demo-readout {
+  display: grid;
+  gap: 0.2rem;
+  border-inline-start: 3px solid #2196a0;
+  padding-inline-start: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ofdm-demo-metrics {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ofdm-demo-metrics :is(th, td) {
+  text-align: start;
+  padding: 0.35rem 0.3rem;
+  border-bottom: 1px solid var(--border-color, #667085);
+}
+
+.ofdm-demo figcaption .demo-mmse::before {
+  box-sizing: border-box;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border: 1px solid var(--demo-interpolation);
+  background: var(--demo-interpolation);
+}
+
+.ofdm-demo-metrics :is(th:not(:first-child), td) {
+  white-space: nowrap;
+}
