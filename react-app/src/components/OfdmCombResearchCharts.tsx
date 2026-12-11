@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { OfdmCombResultLesson } from "./OfdmCombLesson";
+import { OfdmCombResultLesson, OfdmPairedBer } from "./OfdmCombLesson";
 import type { OfdmCombRecord } from "../lib/ofdmCombResearchRecord";
 import { commonDataBins } from "../lib/ofdmCombProtocol";
 const fmt = (x: number | null) =>
   x === null ? "失效 / 不适用" : x.toExponential(3);
+const tableBound = (value: number) => value.toFixed(4);
 const colors = ["#2196a0", "#dd8b31", "#a56ee0"];
 export default function OfdmCombResearchCharts({
   record,
@@ -186,21 +187,17 @@ export default function OfdmCombResearchCharts({
                   {s.method.startsWith("ideal") ? fmt(s.idealTheoryBer) : "—"}
                 </td>
                 <td>
-                  {fmt(s.pairedDifference.mean)} [
-                  {s.pairedDifference.interval
-                    .map((v) => v.toFixed(4))
-                    .join(", ")}
-                  ]
+                  <OfdmPairedBer
+                    pair={s.pairedDifference}
+                    formatBound={tableBound}
+                  />
                 </td>
                 <td>
                   {s.layoutDifference ? (
-                    <>
-                      {fmt(s.layoutDifference.mean)} [
-                      {s.layoutDifference.interval
-                        .map((v) => v.toFixed(4))
-                        .join(", ")}
-                      ]
-                    </>
+                    <OfdmPairedBer
+                      pair={s.layoutDifference}
+                      formatBound={tableBound}
+                    />
                   ) : (
                     "仅共同位置适用"
                   )}

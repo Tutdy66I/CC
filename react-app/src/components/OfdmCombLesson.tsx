@@ -105,6 +105,29 @@ export function OfdmCombLesson({ plan, disabled, onChoosePlan }: GuideProps) {
 const metric = (value: number | null) =>
   value === null ? "不适用" : value.toExponential(3);
 
+export function OfdmPairedBer({
+  pair,
+  formatBound = metric,
+}: {
+  pair: OfdmCombSummary["pairedDifference"];
+  formatBound?: (value: number) => string;
+}) {
+  const [low, high] = pair.interval;
+  if (pair.mean === null) {
+    return (
+      <>
+        配对 BER 差不可估计，逻辑界限为 [{low}, {high}]。
+      </>
+    );
+  }
+  return (
+    <>
+      配对 BER 差为 {metric(pair.mean)}，逐格 95% 区间为 [{formatBound(low)},{" "}
+      {formatBound(high)}]。
+    </>
+  );
+}
+
 export function OfdmCombResultLesson({
   comb,
   training,
@@ -127,7 +150,7 @@ export function OfdmCombResultLesson({
         <p>
           布局 {comb.layout + 1} / {comb.channel} / {comb.ebN0Db} dB /{" "}
           {comb.scope === "common" ? "共同数据位置" : "本布局全部数据位置"} /{" "}
-          {comb.frames} 个完整帧的汇总。
+          {comb.frames} 个计划帧的汇总，含失败帧。
         </p>
         <dl className="ofdm-lesson-terms">
           <dt>同一均衡器下比较信道估计</dt>
@@ -140,14 +163,26 @@ export function OfdmCombResultLesson({
           </dd>
           <dt>配对差与不确定性</dt>
           <dd>
-            梳状 ZF 减全训练 ZF 的逐帧配对 BER 差为 {metric(pair.mean)}， 逐格
-            95% 区间为 [{metric(pair.interval[0])}, {metric(pair.interval[1])}
-            ]。
-            {incomplete
-              ? "本格有失败、擦除或缺失指标；查看原分母及界限，不据此给出性能排名。"
-              : intervalContainsZero
-                ? "区间包含零，此格未给出明确的差异方向。"
-                : "区间未包含零；差异只适用于本格的条件和样本。"}
+            梳状 ZF 减全训练 ZF。
+            <OfdmPairedBer pair={pair} />
+            {pair.mean === null ? (
+              <ul>
+                <li>
+                  梳状 ZF：计划 {comb.bits} 位，擦除 {comb.erasedBits} 位，失败{" "}
+                  {comb.failedFrames} 帧。
+                </li>
+                <li>
+                  全训练 ZF：计划 {training.bits} 位，擦除 {training.erasedBits}{" "}
+                  位，失败 {training.failedFrames} 帧。
+                </li>
+              </ul>
+            ) : incomplete ? (
+              "本格有失败、擦除或缺失指标；查看原分母及界限，不据此给出性能排名。"
+            ) : intervalContainsZero ? (
+              "区间包含零，此格未给出明确的差异方向。"
+            ) : (
+              "区间未包含零；差异只适用于本格的条件和样本。"
+            )}
           </dd>
           <dt>理论与实测</dt>
           <dd>
@@ -159,8 +194,9 @@ export function OfdmCombResultLesson({
                 {metric(ideal.idealTheoryBer)}。
                 当该理论项适用时，有限帧、噪声和信道抽样可能导致差异。CP
                 充分时还可对照梳状实测估计 MSE {metric(comb.lsMse)}
-                、条件插值偏差 {metric(comb.interpolationBias)} 与导频噪声项{" "}
-                {metric(comb.pilotNoise)}。
+                、条件插值偏差 {metric(
+                  comb.interpolationBias,
+                )} 与导频噪声项 {metric(comb.pilotNoise)}。
               </>
             )}
           </dd>
