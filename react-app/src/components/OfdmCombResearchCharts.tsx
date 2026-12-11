@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { OfdmCombResultLesson, OfdmPairedBer } from "./OfdmCombLesson";
 import type { OfdmCombRecord } from "../lib/ofdmCombResearchRecord";
 import { commonDataBins } from "../lib/ofdmCombProtocol";
 const fmt = (x: number | null) =>
   x === null ? "失效 / 不适用" : x.toExponential(3);
+const tableBound = (value: number) => value.toFixed(4);
 const colors = ["#2196a0", "#dd8b31", "#a56ee0"];
 export default function OfdmCombResearchCharts({
   record,
@@ -30,6 +32,10 @@ export default function OfdmCombResearchCharts({
       45 + ((q - v.bins[0]) / (v.bins.at(-1)! - v.bins[0])) * 650,
     sx = (s: number) => 45 + ((s - min) / Math.max(1, max - min)) * 650,
     sy = (ber: number) => 30 - Math.log10(Math.max(1e-6, ber)) * 25;
+  const selected = rows.filter((row) => row.ebN0Db === db);
+  const ideal = selected.find((row) => row.method === "ideal-zf");
+  const training = selected.find((row) => row.method === "training-zf");
+  const comb = selected.find((row) => row.method === "comb-zf");
   return (
     <div className="ofdm-results">
       <p>
@@ -88,6 +94,9 @@ export default function OfdmCombResearchCharts({
         个。全部数据与共同数据的结果分开计算；跨布局配对差仅在共同位置显示。三种
         CSI 使用相同发送帧和噪声，均承担全训练符号的开销。
       </p>
+      {ideal && training && comb && (
+        <OfdmCombResultLesson ideal={ideal} training={training} comb={comb} />
+      )}
       {rows.some((s) => !s.cpSufficient) && (
         <p className="ofdm-warning">
           CP 不足：连续 FIR 保留 ISI/ICI；理想 CSI 只是已知对角 H
@@ -178,21 +187,17 @@ export default function OfdmCombResearchCharts({
                   {s.method.startsWith("ideal") ? fmt(s.idealTheoryBer) : "—"}
                 </td>
                 <td>
-                  {fmt(s.pairedDifference.mean)} [
-                  {s.pairedDifference.interval
-                    .map((v) => v.toFixed(4))
-                    .join(", ")}
-                  ]
+                  <OfdmPairedBer
+                    pair={s.pairedDifference}
+                    formatBound={tableBound}
+                  />
                 </td>
                 <td>
                   {s.layoutDifference ? (
-                    <>
-                      {fmt(s.layoutDifference.mean)} [
-                      {s.layoutDifference.interval
-                        .map((v) => v.toFixed(4))
-                        .join(", ")}
-                      ]
-                    </>
+                    <OfdmPairedBer
+                      pair={s.layoutDifference}
+                      formatBound={tableBound}
+                    />
                   ) : (
                     "仅共同位置适用"
                   )}
