@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useRef, useState } from 'react'
 import { parseBits, simulateBpsk } from '../lib/signallab'
 import BerSweep from '../components/BerSweep'
 import QpskExperiment from '../components/QpskExperiment'
@@ -12,6 +12,7 @@ import CarrierOffsetExperiment from '../components/CarrierOffsetExperiment'
 import CarrierCompensationExperiment from '../components/CarrierCompensationExperiment'
 import CarrierEstimationExperiment from '../components/CarrierEstimationExperiment'
 import CarrierResearchExperiment from '../components/CarrierResearchExperiment'
+import SignalLearningPath from '../components/SignalLearningPath'
 import { measureEvm } from '../lib/evm'
 import './SignalLab.css'
 
@@ -26,9 +27,7 @@ const OfdmResearchExperiment = lazy(
 const JointSyncExperiment = lazy(
   () => import('../components/JointSyncExperiment'),
 )
-const V15SyncComparison = lazy(
-  () => import('../components/V15SyncComparison'),
-)
+const V15SyncComparison = lazy(() => import('../components/V15SyncComparison'))
 
 function Waveform({
   values,
@@ -90,6 +89,7 @@ function Waveform({
 }
 
 export default function SignalLab() {
+  const sectionNav = useRef<HTMLElement>(null)
   const [input, setInput] = useState('01001101 10110010 01010101 11000011')
   const [ebN0Db, setEbN0Db] = useState(0)
   const [seed, setSeed] = useState('42')
@@ -116,6 +116,25 @@ export default function SignalLab() {
     }
   }, [input, ebN0Db, seed, noiseEnabled])
 
+  function openSection(id: string, moveFocus = false) {
+    const target = document.getElementById(id)
+    const nav = sectionNav.current
+    if (!target || !nav) return false
+
+    if (moveFocus) {
+      if (!target.hasAttribute('tabindex')) target.tabIndex = -1
+      target.focus({ preventScroll: true })
+    }
+    window.scrollTo({
+      top:
+        window.scrollY +
+        target.getBoundingClientRect().top -
+        nav.offsetHeight -
+        8,
+    })
+    return true
+  }
+
   return (
     <main className="signal-lab">
       <header>
@@ -123,7 +142,11 @@ export default function SignalLab() {
         <h1>SignalLab AI</h1>
         <p>从比特到波形与星座图，观察 BPSK、QPSK、16QAM 的 BER 与 EVM。</p>
       </header>
-      <nav className="signal-section-nav" aria-label="实验章节">
+      <nav
+        ref={sectionNav}
+        className="signal-section-nav"
+        aria-label="实验章节"
+      >
         {[
           ['引导实验', 'guided-title'],
           ['信道研究', 'channel-title'],
@@ -133,23 +156,7 @@ export default function SignalLab() {
           ['载波研究', 'research-title'],
           ['比特与波形', 'bpsk-controls'],
         ].map(([label, id]) => (
-          <button
-            type="button"
-            key={id}
-            onClick={(event) => {
-              const target = document.getElementById(id)
-              const nav = event.currentTarget.parentElement
-              if (target && nav) {
-                window.scrollTo({
-                  top:
-                    window.scrollY +
-                    target.getBoundingClientRect().top -
-                    nav.offsetHeight -
-                    8,
-                })
-              }
-            }}
-          >
+          <button type="button" key={id} onClick={() => openSection(id)}>
             {label}
           </button>
         ))}
@@ -157,6 +164,7 @@ export default function SignalLab() {
           回到顶部
         </button>
       </nav>
+      <SignalLearningPath onOpenExperiment={(id) => openSection(id, true)} />
       <GuidedExperiment />
       <CarrierOffsetExperiment />
       <CarrierCompensationExperiment />
@@ -349,9 +357,11 @@ export default function SignalLab() {
       <Suspense fallback={<p>正在加载信道研究模块…</p>}>
         <ChannelResearchExperiment />
       </Suspense>
-      <Suspense fallback={<p>正在加载 OFDM 研究模块…</p>}>
-        <OfdmResearchExperiment />
-      </Suspense>
+      <div id="ofdm-experiment" role="group" aria-label="OFDM 实验入口">
+        <Suspense fallback={<p>正在加载 OFDM 研究模块…</p>}>
+          <OfdmResearchExperiment />
+        </Suspense>
+      </div>
       <Suspense fallback={<p>正在加载 OFDM 同步实验…</p>}>
         <JointSyncExperiment />
       </Suspense>
