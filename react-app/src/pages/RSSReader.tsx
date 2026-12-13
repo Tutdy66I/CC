@@ -192,6 +192,7 @@ export default function RSSReader() {
     }
   }
 
+  const feedLink = safeUrl(feedData?.meta.link)
   const selectedMeta = useMemo(
     () => feeds.find((f) => f.url === selectedUrl) ?? null,
     [feeds, selectedUrl],
@@ -272,12 +273,8 @@ export default function RSSReader() {
           <header className="rss-feed-header">
             <div>
               <h2 className="rss-feed-title">
-                {safeUrl(feedData.meta.link) ? (
-                  <a
-                    href={safeUrl(feedData.meta.link)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                {feedLink ? (
+                  <a href={feedLink} target="_blank" rel="noopener noreferrer">
                     {feedData.meta.title || 'Untitled'}
                   </a>
                 ) : (
@@ -350,6 +347,7 @@ function FeedItemList({ items }: { items: FeedItem[] }) {
     () =>
       items.map((item) => ({
         item,
+        link: safeUrl(item.link),
         desc: stripHtml(item.description ?? ''),
       })),
     [items],
@@ -390,16 +388,12 @@ function FeedItemList({ items }: { items: FeedItem[] }) {
       </div>
       {filteredItems.length > 0 ? (
         <ul className="rss-items">
-          {filteredItems.map(({ item, desc }) => {
+          {filteredItems.map(({ item, desc, link }) => {
             return (
               <li key={item.id} className="rss-item">
                 <h3 className="rss-item-title">
-                  {safeUrl(item.link) ? (
-                    <a
-                      href={safeUrl(item.link)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                  {link ? (
+                    <a href={link} target="_blank" rel="noopener noreferrer">
                       {item.title || 'Untitled'}
                     </a>
                   ) : (
@@ -428,23 +422,29 @@ function FeedItemList({ items }: { items: FeedItem[] }) {
   )
 }
 
-/** Strip HTML tags, return plain text. DOMParser documents are inert:
- *  scripts and event handlers in untrusted feed HTML never execute. */
 function stripHtml(html: string): string {
-  if (typeof DOMParser === 'undefined') {
-    return html.replace(/<[^>]*>/g, '')
+  // Template contents belong to an inert document. Never attach these nodes
+  // to the page or return markup. Search and rendering use the same text.
+  const template = document.createElement('template')
+  template.innerHTML = html
+  for (const node of template.content.querySelectorAll(
+    'script, style, noscript, iframe, object, title',
+  )) {
+    node.remove()
   }
-  const doc = new DOMParser().parseFromString(html, 'text/html')
-  return doc.body.textContent ?? ''
+  return template.content.textContent ?? ''
 }
 
-/** Only allow http/https URLs from untrusted feed content as link targets. */
+/** Require an explicit web origin before the URL parser can repair malformed input. */
 function safeUrl(url: string | undefined): string | undefined {
-  if (!url) return undefined
+  if (!url || !/^https?:\/\/[^/]/i.test(url) || /[\\\s]/.test(url)) {
+    return undefined
+  }
   try {
     const parsed = new URL(url)
+    if (parsed.username || parsed.password) return undefined
     return parsed.protocol === 'http:' || parsed.protocol === 'https:'
-      ? url
+      ? parsed.href
       : undefined
   } catch {
     return undefined

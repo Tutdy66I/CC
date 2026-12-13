@@ -83,6 +83,8 @@ function rssProxyPlugin(): Plugin {
         const response = await createRssProxyResponse(url)
         res.statusCode = response.status
         res.setHeader('Content-Type', response.contentType)
+        // Vite may already have granted CORS to a different loopback origin.
+        res.removeHeader('Access-Control-Allow-Origin')
         res.end(response.body)
       })
     },
