@@ -272,9 +272,9 @@ export default function RSSReader() {
           <header className="rss-feed-header">
             <div>
               <h2 className="rss-feed-title">
-                {feedData.meta.link ? (
+                {safeUrl(feedData.meta.link) ? (
                   <a
-                    href={feedData.meta.link}
+                    href={safeUrl(feedData.meta.link)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -394,9 +394,9 @@ function FeedItemList({ items }: { items: FeedItem[] }) {
             return (
               <li key={item.id} className="rss-item">
                 <h3 className="rss-item-title">
-                  {item.link ? (
+                  {safeUrl(item.link) ? (
                     <a
-                      href={item.link}
+                      href={safeUrl(item.link)}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -428,12 +428,25 @@ function FeedItemList({ items }: { items: FeedItem[] }) {
   )
 }
 
-/** Strip HTML tags, return plain text */
+/** Strip HTML tags, return plain text. DOMParser documents are inert:
+ *  scripts and event handlers in untrusted feed HTML never execute. */
 function stripHtml(html: string): string {
-  if (typeof document === 'undefined') {
+  if (typeof DOMParser === 'undefined') {
     return html.replace(/<[^>]*>/g, '')
   }
-  const div = document.createElement('div')
-  div.innerHTML = html
-  return div.textContent ?? div.innerText ?? ''
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  return doc.body.textContent ?? ''
+}
+
+/** Only allow http/https URLs from untrusted feed content as link targets. */
+function safeUrl(url: string | undefined): string | undefined {
+  if (!url) return undefined
+  try {
+    const parsed = new URL(url)
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
+      ? url
+      : undefined
+  } catch {
+    return undefined
+  }
 }
