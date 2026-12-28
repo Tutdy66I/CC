@@ -356,12 +356,12 @@ export default function SignalLab() {
       <SeedStatistics />
       <Suspense fallback={<p>正在加载信道研究模块…</p>}>
         <ChannelResearchExperiment />
+        <div id="ofdm-experiment" role="group" aria-label="OFDM 实验入口">
+          <Suspense fallback={<p>正在加载 OFDM 研究模块…</p>}>
+            <OfdmResearchExperiment />
+          </Suspense>
+        </div>
       </Suspense>
-      <div id="ofdm-experiment" role="group" aria-label="OFDM 实验入口">
-        <Suspense fallback={<p>正在加载 OFDM 研究模块…</p>}>
-          <OfdmResearchExperiment />
-        </Suspense>
-      </div>
       <Suspense fallback={<p>正在加载 OFDM 同步实验…</p>}>
         <JointSyncExperiment />
       </Suspense>
