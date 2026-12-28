@@ -95,7 +95,12 @@ export default function OfdmCombResearchCharts({
         CSI 使用相同发送帧和噪声，均承担全训练符号的开销。
       </p>
       {ideal && training && comb && (
-        <OfdmCombResultLesson ideal={ideal} training={training} comb={comb} />
+        <OfdmCombResultLesson
+          ideal={ideal}
+          training={training}
+          comb={comb}
+          energyBasis={record.plan.energyBasis}
+        />
       )}
       {rows.some((s) => !s.cpSufficient) && (
         <p className="ofdm-warning">

@@ -132,10 +132,12 @@ export function OfdmCombResultLesson({
   comb,
   training,
   ideal,
+  energyBasis,
 }: {
   comb: OfdmCombSummary;
   training: OfdmCombSummary;
   ideal: OfdmCombSummary;
+  energyBasis: OfdmCombPlan["energyBasis"];
 }) {
   const pair = comb.pairedDifference;
   const incomplete = [comb, training, ideal].some(
@@ -151,6 +153,12 @@ export function OfdmCombResultLesson({
           布局 {comb.layout + 1} / {comb.channel} / {comb.ebN0Db} dB /{" "}
           {comb.scope === "common" ? "共同数据位置" : "本布局全部数据位置"} /{" "}
           {comb.frames} 个计划帧的汇总，含失败帧。
+        </p>
+        <p>
+          所选记录能量口径：
+          {energyBasis === "data-eb"
+            ? "data Eb/N₀"
+            : "total Eb/N₀（计入训练、导频和 CP）"}
         </p>
         <dl className="ofdm-lesson-terms">
           <dt>同一均衡器下比较信道估计</dt>

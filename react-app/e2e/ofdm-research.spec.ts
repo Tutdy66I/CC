@@ -373,6 +373,34 @@ test("queued errors from a cancelled OFDM Worker cannot stop the next run", asyn
   await expect(r.getByRole("status")).toContainText("已保存本地");
   await expect(r.getByRole("alert")).not.toBeAttached();
 });
+test("OFDM run controls stay unavailable while the channel module above them is still loading", async ({
+  page,
+}) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route(
+    "**/assets/ChannelResearchExperiment-*.js",
+    async (route) => {
+      await held;
+      await route.continue();
+    },
+  );
+  await page.goto("/#/signallab");
+  await expect(page.getByText("正在加载信道研究模块…")).toBeVisible();
+  await expect(page.getByRole("region", { name, exact: true })).toHaveCount(0);
+  release();
+  const r = page.getByRole("region", { name, exact: true });
+  await expect(r).toBeAttached();
+  await expect(page.getByText("正在加载信道研究模块…")).toHaveCount(0);
+  await r.getByLabel("OFDM 试验帧数").fill("8");
+  await r
+    .getByRole("button", { name: "冻结 OFDM 协议并运行", exact: true })
+    .click();
+  await expect(r.getByRole("status")).toContainText("实验完成");
+});
+
 test("OFDM runs a real isolated Worker, exports validated frames, plots and restores local history", async ({
   page,
 }, testInfo) => {
