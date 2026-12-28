@@ -4,6 +4,15 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish_pages:
+        description: Publish the tested master build to production
+        type: boolean
+        default: false
+      master_sha:
+        description: Full lowercase master SHA required for publication
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -309,6 +318,9 @@ jobs:
   pages-build:
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     needs: verify
+    outputs:
+      release_sha: ${{ steps.release.outputs.sha }}
+      artifact_id: ${{ steps.pages.outputs.artifact_id }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -336,21 +348,66 @@ jobs:
           SITE_DOMAIN: tutdy66i.github.io/CC
       - run: npx playwright install --with-deps chromium
       - run: npm run test:pages
+      - name: Bind explicit release to the tested master checkout
+        id: release
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_pages
+        env:
+          TARGET: ${{ inputs.master_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/master && "$GITHUB_RUN_ATTEMPT" == 1 ]]
+          [[ "$TARGET" =~ ^[0-9a-f]{40}$ && "$TARGET" == "$GITHUB_SHA" ]]
+          checkout=$(git rev-parse HEAD)
+          tip=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq .object.sha)
+          [[ "$checkout" == "$TARGET" && "$tip" == "$TARGET" ]]
+          echo "sha=$TARGET" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v4
+        id: pages
         with:
+          name: pages-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: react-app/dist
 
   pages-deploy:
     needs: pages-build
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.publish_pages &&
+      github.repository == 'Tutdy66I/CC' && github.actor == github.repository_owner &&
+      github.ref == 'refs/heads/master' && github.run_attempt == '1' &&
+      inputs.master_sha == github.sha && needs.pages-build.result == 'success' &&
+      needs.pages-build.outputs.release_sha == github.sha && needs.pages-build.outputs.artifact_id != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Recheck artifact identity and live master after environment protection
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.pages-build.outputs.artifact_id }}
+        run: |
+          import json, os, subprocess
+          env = os.environ
+          def api(path):
+              return json.loads(subprocess.check_output(["gh", "api", "repos/" + env["GITHUB_REPOSITORY"] + path]))
+          sha, run = env["GITHUB_SHA"], env["GITHUB_RUN_ID"]
+          artifact = api("/actions/artifacts/" + str(int(env["ARTIFACT_ID"])))
+          source = artifact["workflow_run"]
+          if (env["GITHUB_RUN_ATTEMPT"] != "1" or artifact["expired"] is not False
+                  or str(artifact["id"]) != env["ARTIFACT_ID"] or artifact["name"] != f"pages-{sha}-{run}-1"
+                  or str(source["id"]) != run or source["head_sha"] != sha or source["head_branch"] != "master"):
+              raise SystemExit("Pages artifact does not match this release")
+          if api("/git/ref/heads/master")["object"]["sha"] != sha:
+              raise SystemExit("master moved after validation")
       - name: Deploy the validated static artifact
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: pages-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
