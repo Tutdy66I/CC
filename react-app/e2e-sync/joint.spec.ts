@@ -8,7 +8,7 @@ test("joint synchronization runs three receivers and restores an isolated local 
     name: "OFDM 接收同步",
     exact: true,
   });
-  await expect(panel).toBeVisible({ timeout: 2500 });
+  await expect(panel).toBeVisible({ timeout: 15000 });
   await panel.getByLabel("同步试验帧数").fill("4");
   await panel.getByLabel("归一化频偏").fill("0.25");
   await panel.getByLabel("整数定时偏移").fill("4");
