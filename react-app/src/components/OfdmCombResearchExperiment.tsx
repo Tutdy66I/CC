@@ -35,6 +35,7 @@ import type {
   OfdmCombPlan,
   OfdmCombTrial,
 } from "../lib/ofdmCombTypes";
+import { OfdmCombLesson } from "./OfdmCombLesson";
 import OfdmCombResearchCharts from "./OfdmCombResearchCharts";
 import "./OfdmResearchExperiment.css";
 interface Active {
@@ -502,6 +503,20 @@ export default function OfdmCombResearchExperiment() {
           与数值行为。固定多径使用输入的复增益，不自动归一化。每帧从零前史开始，帧内不重置信道。
         </p>
       </details>
+      <OfdmCombLesson
+        plan={prepared.plan && !prepared.error ? prepared.plan : null}
+        disabled={disabled}
+        onChoosePlan={(shortPrefix) => {
+          setForm({ ...defaultOfdmCombPlan(), cp: shortPrefix ? 0 : 16 });
+          setPilotMode("count");
+          setPilotSpec("4,8");
+          setCarriers("48");
+          setSnr("0,8,16");
+          setDelays("0,1,3,7");
+          setPdp("0,-3,-6,-9");
+          setGains("1:0,0.2:0.1,0.1:-0.05,0.05:0");
+        }}
+      />
       <fieldset disabled={disabled}>
         <legend>冻结实验方案</legend>
         <div className="ofdm-controls">
